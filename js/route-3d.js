@@ -16,6 +16,9 @@
   const brand = (S.config && S.config.brand && S.config.brand.name) || "the shop";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Building image - declare early to avoid TDZ errors
+  let buildingImg = null;
+
   /* ---------- Route geometry ---------- */
   const path = D.path;
   const cum = [0];
@@ -136,7 +139,7 @@
   let camYaw = null, currentStep = -1, needResize = true, hintTimer = 0;
   
   // Building viewer state
-  let buildingImg = null, viewerActive = false, transitionProgress = 0, buildingYaw = 0, buildingPitch = 0, arrivalTime = 0;
+  let viewerActive = false, transitionProgress = 0, buildingYaw = 0, buildingPitch = 0, arrivalTime = 0;
   const TRANSITION_DURATION = 1.2;
   const smooth = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0, init: false };
   const bbox = path.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]);
