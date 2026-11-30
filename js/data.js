@@ -17,7 +17,7 @@
  *   description   only text printed on the menu ("" shows nothing)
  *   note          optional printed note shown with the product
  *   price         number (Rs.) for single-price dishes
- *   pricing       sweets only: { perPiece, "200g", halfKg, kg }; null = not offered
+ *   pricing       sweets only: { "200g", halfKg, kg }; null = not offered
  *   image         path to the photograph, "" until the photo file exists
  *   imagePath     where the photograph must be saved (see assets/images/menu)
  *   altText       alt text for the photograph
@@ -30,7 +30,7 @@ window.SweetShop = window.SweetShop || {};
 
 (function () {
   const categories = [
-    { id: "sweets", name: "Sweets", tagline: "Priced per piece, 200 g, half kg or kg.", group: "menu" },
+    { id: "sweets", name: "Sweets", tagline: "Priced per 200 g, half kg or kg.", group: "menu" },
     { id: "thali", name: "Thali", tagline: "Additional charges for extra.", group: "menu" },
     { id: "quick-bites", name: "Quick Bites", tagline: "Snacks and fried favourites.", group: "menu" },
     { id: "biryani", name: "Biryani", tagline: "Veg and paneer biryani.", group: "menu" },
@@ -48,8 +48,8 @@ window.SweetShop = window.SweetShop || {};
 
   /* Sweet pack sizes in display order: key in `pricing` -> label used in the order list. */
   const SWEET_SIZES = [
-    ["perPiece", "Per piece"],
     ["200g", "200 g"],
+    ["piece", "Per piece"],
     ["halfKg", "Half kg"],
     ["kg", "1 kg"]
   ];
@@ -70,29 +70,29 @@ window.SweetShop = window.SweetShop || {};
     }, extra || {});
   };
   const dish = (category, name, price, extra) => make(category, name, Object.assign({ price }, extra || {}));
-  const sweet = (name, perPiece, halfKg, kg, extra) =>
-    make("sweets", name, Object.assign({ pricing: { perPiece, "200g": null, halfKg, kg } }, extra || {}));
+  const sweet = (name, _200g, halfKg, kg, extra) =>
+    make("sweets", name, Object.assign({ pricing: { "200g": _200g, halfKg, kg } }, extra || {}));
 
   const products = [
     /* A. Sweets */
-    sweet("Barfi", 45, 650, 1300, { featured: true, image: "assets/images/Sweets/Barfi.png" }),
-    sweet("Besan Laddu", 60, 750, 1500, { featured: true, image: "assets/images/Sweets/Besan Laddu.png" }),
-    sweet("Brown Peda", 35, 600, 1200, { image: "assets/images/Sweets/Brown Peda.png" }),
-    sweet("Chamcham", 55, 600, 1200, { image: "assets/images/Sweets/Chamcham.png" }),
-    sweet("Chandrakala / Balusai", 50, null, null, { image: "assets/images/Sweets/Chandrakala_Balusai.png" }),
-    sweet("Dry Fruits Laddu", 90, 1100, 2200, { image: "assets/images/Sweets/Dry Fruits Laddu.png" }),
-    sweet("Dudh Malai", 90, null, null, { image: "assets/images/Sweets/Dhudh Malai.png" }),
-    sweet("Gud Laddu", 60, 750, 1500, { image: "assets/images/Sweets/Gud Laddu.png" }),
-    sweet("Kaju Katli", 45, 1000, 2000, { featured: true, image: "assets/images/Sweets/Kaju Katli.png" }),
-    sweet("Kala Jamun", 55, 600, 1200, { image: "assets/images/Sweets/Kala Jamun.png" }),
-    sweet("Lalmohan", 40, null, null, { image: "assets/images/Sweets/Lalmohan.png" }),
-    sweet("Milk Cake / Kalakand", 50, 800, 1600, { image: "assets/images/Sweets/Milk Cake_Kalakand.png" }),
-    sweet("Motichur Laddu", 50, 600, 1200, { image: "assets/images/Sweets/Motichur Laddu.png" }),
-    sweet("Rasbari", 40, null, null, { image: "assets/images/Sweets/Rasbari.png" }),
-    sweet("Sada Peda", 35, 600, 1200, { image: "assets/images/Sweets/Sada Peda.png" }),
+    sweet("Barfi", 260, 650, 1300, { featured: true, image: "assets/images/Sweets/Barfi.png" }),
+    sweet("Besan Laddu", 300, 750, 1500, { featured: true, image: "assets/images/Sweets/Besan Laddu.png" }),
+    sweet("Brown Peda", 240, 600, 1200, { image: "assets/images/Sweets/Brown Peda.png" }),
+    sweet("Chamcham", 240, 600, 1200, { image: "assets/images/Sweets/Chamcham.png" }),
+    make("sweets", "Chandrakala / Balusai", { pricing: { "piece": 50 }, image: "assets/images/Sweets/Chandrakala_Balusai.png" }),
+    sweet("Dry Fruits Laddu", 440, 1100, 2200, { image: "assets/images/Sweets/Dry Fruits Laddu.png" }),
+    make("sweets", "Dudh Malai", { pricing: { "piece": 90 }, image: "assets/images/Sweets/Dhudh Malai.png" }),
+    sweet("Gud Laddu", 300, 750, 1500, { image: "assets/images/Sweets/Gud Laddu.png" }),
+    sweet("Kaju Katli", 400, 1000, 2000, { featured: true, image: "assets/images/Sweets/Kaju Katli.png" }),
+    sweet("Kala Jamun", 240, 600, 1200, { image: "assets/images/Sweets/Kala Jamun.png" }),
+    make("sweets", "Lalmohan", { pricing: { "piece": 40 }, image: "assets/images/Sweets/Lalmohan.png" }),
+    sweet("Milk Cake / Kalakand", 320, 800, 1600, { image: "assets/images/Sweets/Milk Cake_Kalakand.png" }),
+    sweet("Motichur Laddu", 240, 600, 1200, { image: "assets/images/Sweets/Motichur Laddu.png" }),
+    make("sweets", "Rasbari", { pricing: { "piece": 40 }, image: "assets/images/Sweets/Rasbari.png" }),
+    sweet("Sada Peda", 240, 600, 1200, { image: "assets/images/Sweets/Sada Peda.png" }),
     /* One canonical Jalebi record: Sweets size pricing, also listed under Quick Bites. */
     make("sweets", "Jalebi", {
-      pricing: { perPiece: 35, "200g": 220, halfKg: 550, kg: 1100 },
+      pricing: { "200g": 220, halfKg: 550, kg: 1100 },
       alsoIn: ["quick-bites"],
       image: "assets/images/Sweets/Jalebi.png",
       altText: "A heaped brass tray of freshly fried jalebi spirals",

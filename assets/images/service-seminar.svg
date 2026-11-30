@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <defs>
+    <radialGradient id="bg-seminar" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#fafcff"/>
+      <stop offset="100%" stop-color="#f0f4f8"/>
+    </radialGradient>
+    <linearGradient id="table-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8c48c"/>
+      <stop offset="100%" stop-color="#d4a86a"/>
+    </linearGradient>
+    <linearGradient id="screen-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f0f8"/>
+      <stop offset="100%" stop-color="#d0e0ef"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="480" height="320" fill="url(#bg-seminar)"/>
+
+  <!-- BACK WALL -->
+  <rect x="0" y="0" width="480" height="200" fill="#f4f7f2"/>
+
+  <!-- PROJECTION SCREEN on back wall -->
+  <rect x="148" y="18" width="184" height="128" rx="4" fill="#e0e8f0" stroke="#c8d4e0" stroke-width="2"/>
+  <rect x="152" y="22" width="176" height="120" rx="3" fill="url(#screen-grad)"/>
+  <!-- Screen content — simple bar chart suggestion -->
+  <rect x="174" y="90" width="18" height="38" rx="2" fill="#4a7a9b" opacity="0.55"/>
+  <rect x="200" y="72" width="18" height="56" rx="2" fill="#4a7a9b" opacity="0.7"/>
+  <rect x="226" y="82" width="18" height="46" rx="2" fill="#4a7a9b" opacity="0.6"/>
+  <rect x="252" y="62" width="18" height="66" rx="2" fill="#4a7a9b" opacity="0.8"/>
+  <rect x="278" y="78" width="18" height="50" rx="2" fill="#4a7a9b" opacity="0.65"/>
+  <!-- Chart baseline -->
+  <line x1="166" y1="130" x2="310" y2="130" stroke="#8aacc4" stroke-width="1.5"/>
+  <!-- Screen title bar suggestion -->
+  <rect x="166" y="30" width="96" height="8" rx="3" fill="#8aacca" opacity="0.4"/>
+  <rect x="166" y="42" width="64" height="6" rx="3" fill="#8aacca" opacity="0.25"/>
+  <!-- Trend line -->
+  <polyline points="183,120 209,104 235,112 261,86 287,100" fill="none" stroke="#e8734a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <!-- Screen frame bottom bar -->
+  <rect x="148" y="146" width="184" height="6" rx="2" fill="#b8c8d8"/>
+  <!-- Screen stand pole -->
+  <rect x="236" y="152" width="8" height="20" rx="2" fill="#b8c8d8"/>
+  <rect x="220" y="170" width="40" height="5" rx="2" fill="#b8c8d8"/>
+
+  <!-- FLOOR -->
+  <rect x="0" y="200" width="480" height="120" fill="#ede8e0"/>
+  <!-- Floor line shadow -->
+  <rect x="0" y="200" width="480" height="4" fill="#c8bfb0" opacity="0.4"/>
+
+  <!-- CONFERENCE TABLE -->
+  <!-- Shadow -->
+  <ellipse cx="240" cy="295" rx="200" ry="14" fill="#b8afa0" opacity="0.2"/>
+  <!-- Table top -->
+  <rect x="52" y="218" width="376" height="68" rx="10" fill="url(#table-grad)"/>
+  <!-- Table surface highlight -->
+  <rect x="58" y="218" width="376" height="10" rx="5" fill="#f2d5a0" opacity="0.6"/>
+  <!-- Table legs -->
+  <rect x="80" y="282" width="18" height="28" rx="4" fill="#c09050"/>
+  <rect x="382" y="282" width="18" height="28" rx="4" fill="#c09050"/>
+
+  <!-- MEAL BOXES / PACKS on table (neat packed meals) -->
+  <!-- Box 1 -->
+  <rect x="82" y="204" width="52" height="36" rx="5" fill="#f4f0ea" stroke="#d4c8b0" stroke-width="1.5"/>
+  <rect x="82" y="204" width="52" height="12" rx="5" fill="#e8e0d0"/>
+  <!-- Box label -->
+  <rect x="88" y="209" width="28" height="4" rx="1.5" fill="#8aacca" opacity="0.6"/>
+  <rect x="88" y="215" width="20" height="3" rx="1" fill="#8aacca" opacity="0.35"/>
+  <!-- Food peek inside -->
+  <rect x="88" y="222" width="40" height="12" rx="3" fill="#f5d090" opacity="0.7"/>
+  <ellipse cx="98" cy="225" rx="7" ry="4" fill="#e8a060" opacity="0.6"/>
+  <ellipse cx="118" cy="224" rx="6" ry="3.5" fill="#c5de9e" opacity="0.6"/>
+  <!-- Ribbon tie -->
+  <path d="M108 204 Q108 196 108 192 Q104 192 103 196 Q104 200 108 204" fill="#e8734a" opacity="0.5"/>
+  <path d="M108 204 Q108 196 108 192 Q112 192 113 196 Q112 200 108 204" fill="#e8734a" opacity="0.5"/>
+
+  <!-- Box 2 -->
+  <rect x="148" y="206" width="52" height="34" rx="5" fill="#f4f0ea" stroke="#d4c8b0" stroke-width="1.5"/>
+  <rect x="148" y="206" width="52" height="11" rx="5" fill="#e8e0d0"/>
+  <rect x="154" y="210" width="30" height="4" rx="1.5" fill="#8aacca" opacity="0.6"/>
+  <rect x="154" y="216" width="22" height="3" rx="1" fill="#8aacca" opacity="0.35"/>
+  <rect x="154" y="223" width="40" height="11" rx="3" fill="#f5d090" opacity="0.7"/>
+  <ellipse cx="164" cy="226" rx="7" ry="3.5" fill="#e8a060" opacity="0.6"/>
+  <ellipse cx="183" cy="226" rx="5.5" ry="3" fill="#c5de9e" opacity="0.6"/>
+  <path d="M174 206 Q174 198 174 194 Q170 194 169 198 Q170 202 174 206" fill="#f7c26b" opacity="0.5"/>
+  <path d="M174 206 Q174 198 174 194 Q178 194 179 198 Q178 202 174 206" fill="#f7c26b" opacity="0.5"/>
+
+  <!-- Box 3 (open, showing food) -->
+  <rect x="214" y="202" width="52" height="38" rx="5" fill="#f4f0ea" stroke="#d4c8b0" stroke-width="1.5"/>
+  <!-- Open lid leaning back -->
+  <rect x="214" y="196" width="52" height="10" rx="5" fill="#e0d8c8" stroke="#c8c0b0" stroke-width="1" transform="rotate(-15 240 202)"/>
+  <!-- Food inside: rice + curry + greens -->
+  <ellipse cx="240" cy="218" rx="20" ry="8" fill="#fffff0"/>
+  <ellipse cx="224" cy="225" rx="10" ry="6" fill="#e8a060"/><!-- curry -->
+  <ellipse cx="256" cy="225" rx="10" ry="6" fill="#c5de9e"/><!-- greens -->
+  <ellipse cx="240" cy="232" rx="8" ry="4" fill="#f4c06a"/><!-- dal -->
+
+  <!-- Box 4 -->
+  <rect x="282" y="206" width="52" height="34" rx="5" fill="#f4f0ea" stroke="#d4c8b0" stroke-width="1.5"/>
+  <rect x="282" y="206" width="52" height="11" rx="5" fill="#e8e0d0"/>
+  <rect x="288" y="210" width="28" height="4" rx="1.5" fill="#8aacca" opacity="0.6"/>
+  <rect x="288" y="216" width="20" height="3" rx="1" fill="#8aacca" opacity="0.35"/>
+  <rect x="288" y="223" width="40" height="11" rx="3" fill="#f5d090" opacity="0.7"/>
+  <ellipse cx="298" cy="226" rx="7" ry="3.5" fill="#e8a060" opacity="0.6"/>
+  <ellipse cx="318" cy="226" rx="5.5" ry="3" fill="#c5de9e" opacity="0.6"/>
+  <path d="M308 206 Q308 198 308 194 Q304 194 303 198 Q304 202 308 206" fill="#e8734a" opacity="0.5"/>
+  <path x="308" y="206" d="M308 206 Q308 198 308 194 Q312 194 313 198 Q312 202 308 206" fill="#e8734a" opacity="0.5"/>
+
+  <!-- Box 5 -->
+  <rect x="348" y="204" width="52" height="36" rx="5" fill="#f4f0ea" stroke="#d4c8b0" stroke-width="1.5"/>
+  <rect x="348" y="204" width="52" height="12" rx="5" fill="#e8e0d0"/>
+  <rect x="354" y="208" width="30" height="4" rx="1.5" fill="#8aacca" opacity="0.6"/>
+  <rect x="354" y="214" width="22" height="3" rx="1" fill="#8aacca" opacity="0.35"/>
+  <rect x="354" y="222" width="40" height="12" rx="3" fill="#f5d090" opacity="0.7"/>
+  <ellipse cx="366" cy="225" rx="7" ry="4" fill="#e8a060" opacity="0.6"/>
+  <ellipse cx="385" cy="225" rx="6" ry="3.5" fill="#c5de9e" opacity="0.6"/>
+  <path d="M374 204 Q374 196 374 192 Q370 192 369 196 Q370 200 374 204" fill="#f7c26b" opacity="0.5"/>
+  <path d="M374 204 Q374 196 374 192 Q378 192 379 196 Q378 200 374 204" fill="#f7c26b" opacity="0.5"/>
+
+  <!-- WATER GLASSES on table -->
+  <rect x="86" y="237" width="14" height="22" rx="3" fill="#e8f4ff" stroke="#c0d4e8" stroke-width="1" opacity="0.8"/>
+  <ellipse cx="93" cy="237" rx="7" ry="3" fill="#f4faff" opacity="0.7"/>
+
+  <rect x="380" y="237" width="14" height="22" rx="3" fill="#e8f4ff" stroke="#c0d4e8" stroke-width="1" opacity="0.8"/>
+  <ellipse cx="387" cy="237" rx="7" ry="3" fill="#f4faff" opacity="0.7"/>
+
+  <!-- NOTEPAD + PEN on table -->
+  <rect x="62" y="236" width="20" height="26" rx="2" fill="#fffdf8" stroke="#d4c8a0" stroke-width="1" transform="rotate(5 72 249)"/>
+  <line x1="66" y1="244" x2="78" y2="243" stroke="#c0b488" stroke-width="1" opacity="0.7"/>
+  <line x1="66" y1="248" x2="78" y2="247" stroke="#c0b488" stroke-width="1" opacity="0.7"/>
+  <line x1="66" y1="252" x2="76" y2="251" stroke="#c0b488" stroke-width="1" opacity="0.7"/>
+  <!-- Pen -->
+  <rect x="82" y="240" width="4" height="22" rx="2" fill="#4a7a9b" transform="rotate(10 84 251)"/>
+  <polygon points="82,262 86,262 84,268" fill="#c05020" transform="rotate(10 84 251)"/>
+
+  <!-- Tea/coffee cup on table -->
+  <rect x="414" y="236" width="20" height="16" rx="4" fill="#f9f0e4" stroke="#d4b88a" stroke-width="1.5"/>
+  <path d="M434 240 Q440 240 440 246 Q440 252 434 252" fill="none" stroke="#d4b88a" stroke-width="1.5"/>
+  <ellipse cx="424" cy="236" rx="10" ry="4" fill="#fffbf4"/>
+  <!-- Steam lines -->
+  <path d="M418 232 Q420 228 418 224" fill="none" stroke="#b8a090" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+  <path d="M424 230 Q426 225 424 221" fill="none" stroke="#b8a090" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+  <path d="M430 232 Q432 228 430 224" fill="none" stroke="#b8a090" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- People silhouettes seated at table -->
+  <!-- Person 1 -->
+  <circle cx="108" cy="202" r="10" fill="#4a6a8a" opacity="0.22"/>
+  <rect x="96" y="210" width="24" height="16" rx="8" fill="#4a6a8a" opacity="0.15"/>
+  <!-- Person 2 -->
+  <circle cx="174" cy="203" r="10" fill="#4a6a8a" opacity="0.22"/>
+  <rect x="162" y="211" width="24" height="16" rx="8" fill="#4a6a8a" opacity="0.15"/>
+  <!-- Person 3 (open box) -->
+  <circle cx="240" cy="195" r="10" fill="#4a6a8a" opacity="0.22"/>
+  <rect x="228" y="203" width="24" height="16" rx="8" fill="#4a6a8a" opacity="0.15"/>
+  <!-- Person 4 -->
+  <circle cx="308" cy="203" r="10" fill="#4a6a8a" opacity="0.22"/>
+  <rect x="296" y="211" width="24" height="16" rx="8" fill="#4a6a8a" opacity="0.15"/>
+  <!-- Person 5 -->
+  <circle cx="374" cy="202" r="10" fill="#4a6a8a" opacity="0.22"/>
+  <rect x="362" y="210" width="24" height="16" rx="8" fill="#4a6a8a" opacity="0.15"/>
+
+</svg>

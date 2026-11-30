@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <defs>
+    <radialGradient id="bg-birthday" cx="50%" cy="60%" r="70%">
+      <stop offset="0%" stop-color="#fffbf2"/>
+      <stop offset="100%" stop-color="#fdf3e3"/>
+    </radialGradient>
+    <radialGradient id="cake-shadow" cx="50%" cy="100%" r="50%">
+      <stop offset="0%" stop-color="#c8894a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#c8894a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="480" height="320" fill="url(#bg-birthday)"/>
+
+  <!-- Soft confetti dots -->
+  <circle cx="42" cy="38" r="5" fill="#f7c26b" opacity="0.55"/>
+  <circle cx="430" cy="52" r="4" fill="#e8734a" opacity="0.4"/>
+  <circle cx="68" cy="260" r="6" fill="#c5de9e" opacity="0.5"/>
+  <circle cx="410" cy="275" r="5" fill="#f7c26b" opacity="0.45"/>
+  <circle cx="22" cy="150" r="3" fill="#e8734a" opacity="0.35"/>
+  <circle cx="460" cy="160" r="4" fill="#c5de9e" opacity="0.4"/>
+  <rect x="390" y="30" width="8" height="8" rx="2" fill="#f7c26b" opacity="0.4" transform="rotate(20 394 34)"/>
+  <rect x="55" y="75" width="7" height="7" rx="1.5" fill="#e8734a" opacity="0.35" transform="rotate(-15 58 78)"/>
+  <rect x="420" y="230" width="8" height="8" rx="2" fill="#c5de9e" opacity="0.45" transform="rotate(30 424 234)"/>
+
+  <!-- Plate / base shadow -->
+  <ellipse cx="240" cy="295" rx="118" ry="12" fill="url(#cake-shadow)"/>
+
+  <!-- Cake — bottom tier -->
+  <rect x="128" y="210" width="224" height="72" rx="12" fill="#f4c27a"/>
+  <rect x="128" y="210" width="224" height="14" rx="7" fill="#f9d99e"/>
+  <!-- Bottom tier decoration dots -->
+  <circle cx="162" cy="246" r="5" fill="#c05c2e" opacity="0.75"/>
+  <circle cx="192" cy="246" r="5" fill="#c05c2e" opacity="0.75"/>
+  <circle cx="222" cy="246" r="5" fill="#c05c2e" opacity="0.75"/>
+  <circle cx="252" cy="246" r="5" fill="#c05c2e" opacity="0.75"/>
+  <circle cx="282" cy="246" r="5" fill="#c05c2e" opacity="0.75"/>
+  <circle cx="312" cy="246" r="5" fill="#c05c2e" opacity="0.75"/>
+  <!-- Frosting drips bottom tier -->
+  <path d="M148 210 Q155 198 162 210" fill="#fff8ee"/>
+  <path d="M176 210 Q183 196 190 210" fill="#fff8ee"/>
+  <path d="M204 210 Q211 200 218 210" fill="#fff8ee"/>
+  <path d="M232 210 Q239 195 246 210" fill="#fff8ee"/>
+  <path d="M260 210 Q267 198 274 210" fill="#fff8ee"/>
+  <path d="M290 210 Q297 197 304 210" fill="#fff8ee"/>
+  <path d="M318 210 Q325 200 332 210" fill="#fff8ee"/>
+
+  <!-- Cake — middle tier -->
+  <rect x="158" y="148" width="164" height="66" rx="10" fill="#e8734a"/>
+  <rect x="158" y="148" width="164" height="12" rx="6" fill="#f09060"/>
+  <!-- Middle tier waves -->
+  <path d="M174 178 Q186 170 198 178 Q210 186 222 178 Q234 170 246 178 Q258 186 270 178 Q282 170 294 178 Q306 186 310 178" fill="none" stroke="#fff8ee" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+  <!-- Frosting drips middle tier -->
+  <path d="M172 148 Q178 138 184 148" fill="#fff8ee"/>
+  <path d="M198 148 Q204 136 210 148" fill="#fff8ee"/>
+  <path d="M224 148 Q230 138 236 148" fill="#fff8ee"/>
+  <path d="M250 148 Q256 136 262 148" fill="#fff8ee"/>
+  <path d="M276 148 Q282 139 288 148" fill="#fff8ee"/>
+  <path d="M300 148 Q306 138 312 148" fill="#fff8ee"/>
+
+  <!-- Cake — top tier -->
+  <rect x="192" y="100" width="96" height="52" rx="8" fill="#f4c27a"/>
+  <rect x="192" y="100" width="96" height="10" rx="5" fill="#f9d99e"/>
+  <!-- Top tier swirls -->
+  <path d="M210 120 Q218 113 226 120 Q234 127 242 120 Q250 113 258 120 Q266 127 270 120" fill="none" stroke="#c05c2e" stroke-width="2" opacity="0.5"/>
+  <!-- Frosting drips top tier -->
+  <path d="M206 100 Q211 92 216 100" fill="#fff8ee"/>
+  <path d="M228 100 Q233 90 238 100" fill="#fff8ee"/>
+  <path d="M254 100 Q259 92 264 100" fill="#fff8ee"/>
+
+  <!-- Candles (5) -->
+  <!-- Candle 1 -->
+  <rect x="208" y="70" width="9" height="32" rx="3" fill="#e8734a"/>
+  <ellipse cx="212.5" cy="70" rx="4.5" ry="2.5" fill="#f09060"/>
+  <path d="M212.5 68 Q214 62 212.5 56 Q211 62 212.5 68" fill="#f7c26b"/>
+  <ellipse cx="212.5" cy="56" rx="2.5" ry="3.5" fill="#fff8ee" opacity="0.7"/>
+  <!-- Candle 2 -->
+  <rect x="225" y="66" width="9" height="36" rx="3" fill="#c5de9e"/>
+  <ellipse cx="229.5" cy="66" rx="4.5" ry="2.5" fill="#a8cc7a"/>
+  <path d="M229.5 64 Q231 57 229.5 51 Q228 57 229.5 64" fill="#f7c26b"/>
+  <ellipse cx="229.5" cy="51" rx="2.5" ry="3.5" fill="#fff8ee" opacity="0.7"/>
+  <!-- Candle 3 (tall centre) -->
+  <rect x="236" y="58" width="9" height="44" rx="3" fill="#f7c26b"/>
+  <ellipse cx="240.5" cy="58" rx="4.5" ry="2.5" fill="#e8a832"/>
+  <path d="M240.5 56 Q242 48 240.5 42 Q239 48 240.5 56" fill="#f7c26b"/>
+  <ellipse cx="240.5" cy="42" rx="3" ry="4" fill="#fff8ee" opacity="0.7"/>
+  <!-- Candle 4 -->
+  <rect x="249" y="66" width="9" height="36" rx="3" fill="#c5de9e"/>
+  <ellipse cx="253.5" cy="66" rx="4.5" ry="2.5" fill="#a8cc7a"/>
+  <path d="M253.5 64 Q255 57 253.5 51 Q252 57 253.5 64" fill="#f7c26b"/>
+  <ellipse cx="253.5" cy="51" rx="2.5" ry="3.5" fill="#fff8ee" opacity="0.7"/>
+  <!-- Candle 5 -->
+  <rect x="262" y="70" width="9" height="32" rx="3" fill="#e8734a"/>
+  <ellipse cx="266.5" cy="70" rx="4.5" ry="2.5" fill="#f09060"/>
+  <path d="M266.5 68 Q268 62 266.5 56 Q265 62 266.5 68" fill="#f7c26b"/>
+  <ellipse cx="266.5" cy="56" rx="2.5" ry="3.5" fill="#fff8ee" opacity="0.7"/>
+
+  <!-- Decorative stars -->
+  <text x="88" y="130" font-size="18" fill="#f7c26b" opacity="0.7">✦</text>
+  <text x="370" y="145" font-size="14" fill="#e8734a" opacity="0.55">✦</text>
+  <text x="105" y="200" font-size="10" fill="#c5de9e" opacity="0.6">✦</text>
+  <text x="355" y="200" font-size="12" fill="#f7c26b" opacity="0.5">✦</text>
+
+  <!-- Ribbon / bunting line -->
+  <path d="M60 60 Q120 48 180 60 Q240 72 300 60 Q360 48 420 60" fill="none" stroke="#f7c26b" stroke-width="1.5" opacity="0.4" stroke-dasharray="4 3"/>
+  <!-- Pennants -->
+  <polygon points="100,52 108,52 104,66" fill="#e8734a" opacity="0.55"/>
+  <polygon points="140,46 148,46 144,60" fill="#c5de9e" opacity="0.55"/>
+  <polygon points="180,52 188,52 184,66" fill="#f7c26b" opacity="0.55"/>
+  <polygon points="260,64 268,64 264,78" fill="#e8734a" opacity="0.5"/>
+  <polygon points="300,52 308,52 304,66" fill="#c5de9e" opacity="0.5"/>
+  <polygon points="340,46 348,46 344,60" fill="#f7c26b" opacity="0.5"/>
+  <polygon points="380,52 388,52 384,66" fill="#e8734a" opacity="0.5"/>
+
+</svg>

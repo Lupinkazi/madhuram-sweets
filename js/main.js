@@ -77,7 +77,7 @@
   const priceLabel = (p) => {
     const first = priceOptions(p)[0];
     if (!first || !cfg.ordering.showPrices) return "Price on request";
-    return p.pricing ? `${money(first.price)} / ${first.unit.toLowerCase()}` : money(first.price);
+    return p.pricing ? (first.unit === "Per piece" ? money(first.price) : `${money(first.price)} / ${first.unit.toLowerCase()}`) : money(first.price);
   };
   /** Extra sweet sizes, e.g. "Half kg Rs. 650 · 1 kg Rs. 1,300" (empty for single-price dishes). */
   const priceMore = (p) => (p.pricing && cfg.ordering.showPrices ? priceOptions(p).slice(1).map((o) => `${o.unit} ${money(o.price)}`).join(" · ") : "");

@@ -32,7 +32,8 @@ SweetShop.config = {
       { display: "9747459190", href: "+9779747459190" },
       { display: "9849640983", href: "+9779849640983" }
     ],
-    whatsapp: "9779768617279",         // digits only; "" hides WhatsApp
+    whatsapp: "9779768617279",         // digits only; "" hides WhatsApp — used for orders
+    enquiryWhatsapp: "9779747459190",  // dedicated enquiry number for contact form messages
     email: "msweetssnacks@gmail.com",
     address: "Dhungedhara, Kathmandu",
     mapCenter: "27.7235857,85.2934309", // lat,lng of the Madhuram shop building on Jamacho Marg, Dhungedhara (the map pin sits here)

@@ -99,6 +99,50 @@
   S.orderList = orderList;
   orderList.subscribe((list) => S.updateOrderBadge(list.length));
 
+  /** Returns the discount fraction (0–1) applicable to the current list.
+   *  Two automatic schemes (best one wins, both valid until end of Feb 2027):
+   *  - Variety:  5+ distinct products  → 10%
+   *  - Bulk:     total ≥ Rs. 15,000    → 15%
+   *  If both apply the higher rate (bulk 15%) is used.
+   */
+  orderList.discountRate = () => {
+    const now = new Date();
+    const expiry = new Date("2027-03-01"); // schemes expire end of February 2027
+    if (now >= expiry) return 0;
+
+    const uniqueItems = new Set(memory.map((i) => i.id)).size;
+    const raw = orderList.total();
+
+    const varietyRate = uniqueItems >= 5 ? 0.10 : 0;
+    const bulkRate    = raw !== null && raw >= 15000 ? 0.15 : 0;
+
+    return Math.max(varietyRate, bulkRate);
+  };
+
+  /** Which scheme is active — used for the summary label. */
+  orderList.discountScheme = () => {
+    const now = new Date();
+    const expiry = new Date("2027-03-01");
+    if (now >= expiry) return null;
+
+    const uniqueItems = new Set(memory.map((i) => i.id)).size;
+    const raw = orderList.total();
+
+    const varietyActive = uniqueItems >= 5;
+    const bulkActive    = raw !== null && raw >= 15000;
+
+    if (bulkActive) return "bulk";
+    if (varietyActive) return "variety";
+    return null;
+  };
+
+  /** Total after applying the variety discount. */
+  orderList.discountedTotal = () => {
+    const raw = orderList.total();
+    if (raw === null) return null;
+    return raw * (1 - orderList.discountRate());
+  };
+
   /* ---------- Order page: product picker ---------- */
   function initPicker() {
     const picker = $("[data-order-picker]");
@@ -214,6 +258,18 @@
     const empty = $("[data-summary-empty]");
     const totalCell = $("[data-summary-total]");
     const clearBtn = $("[data-summary-clear]");
+    const minNotice = $("[data-summary-min-notice]");
+    const discountNotice = $("[data-summary-discount-notice]");
+    const scrollArea = $("[data-summary-scroll]");
+    const MIN_ORDER = 200;
+
+    // Track whether the scroll area overflows so the fade mask is only shown when needed.
+    const overflowObserver = new ResizeObserver(() => {
+      if (!scrollArea) return;
+      const overflowing = scrollArea.scrollHeight > scrollArea.clientHeight + 2;
+      scrollArea.toggleAttribute("data-overflowing", overflowing);
+    });
+    if (scrollArea) overflowObserver.observe(scrollArea);
 
     orderList.subscribe((list) => {
       body.replaceChildren(...list.map((line) => {
@@ -237,7 +293,107 @@
       empty.hidden = list.length > 0;
       if (clearBtn) clearBtn.hidden = list.length === 0;
       const total = orderList.total();
-      totalCell.textContent = list.length && total !== null ? money(total) : "Confirmed by the shop";
+      const rate = orderList.discountRate();
+      const discounted = orderList.discountedTotal();
+
+      // Discount row in tfoot
+      let discountRow = table.querySelector("[data-discount-row]");
+      if (rate > 0 && total !== null) {
+        const saving = total - discounted;
+        const scheme = orderList.discountScheme();
+        const label  = scheme === "bulk"
+          ? `Bulk service discount (15%)`
+          : `Variety discount (10%)`;
+        if (!discountRow) {
+          const labelCell = el("th", { scope: "row", colspan: "3", class: "summary-discount-cell" });
+          labelCell.innerHTML = `<span class="summary-discount-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 15 8M9.5 8.5h.01M14.5 14.5h.01"/><circle cx="12" cy="12" r="9"/></svg>${label}</span>`;
+          discountRow = el("tr", { dataset: { discountRow: "" }, class: "summary-discount-row" }, [
+            labelCell,
+            el("td", { class: "summary-discount-amount", text: `−${money(saving)}` })
+          ]);
+          const discountBody = el("tbody", { class: "summary-discount-body", dataset: { discountBody: "" } }, [discountRow]);
+          table.querySelector("tfoot").insertAdjacentElement("beforebegin", discountBody);
+        } else {
+          const saving2 = total - discounted;
+          const scheme2 = orderList.discountScheme();
+          const label2  = scheme2 === "bulk"
+            ? `Bulk service discount (15%)`
+            : `Variety discount (10%)`;
+          discountRow.querySelector(".summary-discount-amount").textContent = `−${money(saving2)}`;
+          discountRow.querySelector(".summary-discount-label").lastChild.textContent = label2;
+        }
+        totalCell.textContent = money(discounted);
+      } else {
+        const existing = table.querySelector("[data-discount-body]");
+        if (existing) existing.remove();
+        totalCell.textContent = list.length && total !== null ? money(total) : "Confirmed by the shop";
+      }
+
+      // Discount notice banner
+      if (discountNotice) {
+        const uniqueCount = new Set(list.map((i) => i.id)).size;
+        const scheme = orderList.discountScheme();
+        const raw = orderList.total();
+
+        if (scheme === "bulk") {
+          // Both conditions could be true — bulk wins, confirm it
+          discountNotice.hidden = false;
+          discountNotice.dataset.state = "applied";
+          discountNotice.textContent = "15% bulk service discount applied — order total reached Rs. 15,000.";
+        } else if (scheme === "variety") {
+          // 10% active — but keep nudging towards the 15% bulk upgrade
+          if (raw !== null && raw < 15000) {
+            const remaining15k = 15000 - raw;
+            discountNotice.hidden = false;
+            discountNotice.dataset.state = "applied";
+            discountNotice.textContent = `10% variety discount applied. Add Rs. ${remaining15k.toLocaleString()} more to upgrade to a 15% bulk service discount.`;
+          } else {
+            discountNotice.hidden = false;
+            discountNotice.dataset.state = "applied";
+            discountNotice.textContent = "10% variety discount applied — 5 or more different items selected.";
+          }
+        } else if (raw !== null && raw > 0 && raw < 15000) {
+          const remaining15k = 15000 - raw;
+          const remaining5items = uniqueCount < 5 ? 5 - uniqueCount : null;
+          discountNotice.hidden = false;
+          discountNotice.dataset.state = "pending";
+          if (remaining5items !== null && remaining5items > 0) {
+            discountNotice.textContent = `Add Rs. ${remaining15k.toLocaleString()} more to unlock a 15% bulk discount, or add ${remaining5items} more different item${remaining5items === 1 ? "" : "s"} for a 10% variety discount.`;
+          } else {
+            discountNotice.textContent = `Add Rs. ${remaining15k.toLocaleString()} more to unlock a 15% bulk service discount.`;
+          }
+        } else if (uniqueCount > 0 && uniqueCount < 5) {
+          const remaining = 5 - uniqueCount;
+          discountNotice.hidden = false;
+          discountNotice.dataset.state = "pending";
+          discountNotice.textContent = `Add ${remaining} more different item${remaining === 1 ? "" : "s"} to unlock a 10% variety discount.`;
+        } else {
+          discountNotice.hidden = true;
+          delete discountNotice.dataset.state;
+        }
+      }
+
+      // Minimum order notice
+      if (minNotice) {
+        const prevState = minNotice.dataset.state;
+        if (list.length === 0 || total === null) {
+          minNotice.hidden = true;
+          delete minNotice.dataset.state;
+        } else if (total < MIN_ORDER) {
+          const remaining = MIN_ORDER - total;
+          minNotice.hidden = false;
+          minNotice.dataset.state = "below";
+          minNotice.textContent = `Minimum order is Rs. ${MIN_ORDER}. Add Rs. ${remaining} more to place your order.`;
+        } else {
+          minNotice.hidden = false;
+          minNotice.dataset.state = "met";
+          minNotice.textContent = `Minimum order met ✓`;
+        }
+        // When the state changes, scroll the notice into view smoothly within the card.
+        if (minNotice.dataset.state && minNotice.dataset.state !== prevState) {
+          minNotice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
     });
 
     clearBtn?.addEventListener("click", () => {

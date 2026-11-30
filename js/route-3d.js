@@ -68,6 +68,7 @@
       return { ring: b.r, h: b.h, cx, cy, isStore, walls, roof: scale(base, isStore ? 1.12 : 1.04) };
     });
   const store = buildings.find((b) => b.isStore);
+  console.log("Store building found:", !!store, "Building image ready:", buildingImg && buildingImg.complete);
   const roads = D.roads.filter((r) => r.line.some((p) => near(p, 140)));
   const labels = D.labels.filter((l) => near(l.p, 70) && !/^Dhungedhara$/.test(l.t));
 
@@ -132,8 +133,12 @@
   let dialog, canvas, ctx, raf = 0, last = 0;
   const ui = {};
   let s = 0, playing = false, mode = "follow", yawOff = 0, pitch = 0.62, radius = 175, dpr = 1;
-  const speed = total / 26; // the demo plays in about 26 s; real walking pace is shown separately
+  const speed = total / 13; // 2x speed: demo plays in about 13s instead of 26s
   let camYaw = null, currentStep = -1, needResize = true, hintTimer = 0;
+  
+  // Building viewer state
+  let buildingImg = null, viewerActive = false, transitionProgress = 0, buildingYaw = 0, buildingPitch = 0, arrivalTime = 0;
+  const TRANSITION_DURATION = 1.2;
   const smooth = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0, init: false };
   const bbox = path.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]);
   const centre = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2];
@@ -170,6 +175,20 @@
 
   /* ---------- Full-screen walkthrough ---------- */
   function build() {
+    // Preload building image BEFORE building scene geometry
+    // This ensures texture is ready when walls are first drawn
+    if (!buildingImg) {
+      buildingImg = new Image();
+      buildingImg.onload = () => {
+        console.log("Building image loaded:", buildingImg.width, "x", buildingImg.height);
+        // Force a redraw once image is loaded
+        if (raf) needResize = true;
+      };
+      buildingImg.onerror = () => console.error("Failed to load building image");
+      buildingImg.src = "assets/images/madhuram%20building.jpg";
+      console.log("Initializing building image from:", buildingImg.src);
+    }
+    
     canvas = el("canvas", {
       class: "rw-canvas", tabindex: "0", role: "img",
       "aria-label": `3D view of the ${D.distance} metre walking route from Dhungedhara along Jamacho Marg to ${brand}. Drag or use the arrow keys to look around.`
@@ -226,11 +245,22 @@
 
     // Drag / arrow keys look around; wheel zooms the overview.
     let drag = null;
-    canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); hideHint(); });
+    canvas.addEventListener("pointerdown", (e) => { 
+      drag = { x: e.clientX, y: e.clientY }; 
+      canvas.setPointerCapture(e.pointerId); 
+      hideHint(); 
+    });
     canvas.addEventListener("pointermove", (e) => {
       if (!drag) return;
-      yawOff -= (e.clientX - drag.x) * 0.008;
-      pitch = Math.max(0.25, Math.min(1.35, pitch + (e.clientY - drag.y) * 0.005));
+      if (viewerActive && transitionProgress >= TRANSITION_DURATION) {
+        const deltaX = e.clientX - drag.x;
+        const deltaY = e.clientY - drag.y;
+        buildingYaw = Math.max(-90, Math.min(90, buildingYaw + deltaX * 0.3));
+        buildingPitch = Math.max(-30, Math.min(30, buildingPitch + deltaY * 0.2));
+      } else {
+        yawOff -= (e.clientX - drag.x) * 0.008;
+        pitch = Math.max(0.25, Math.min(1.35, pitch + (e.clientY - drag.y) * 0.005));
+      }
       drag = { x: e.clientX, y: e.clientY };
     });
     const endDrag = () => { drag = null; };
@@ -242,6 +272,13 @@
       radius = Math.max(60, Math.min(320, radius * (e.deltaY > 0 ? 1.1 : 0.9)));
     }, { passive: false });
     canvas.addEventListener("keydown", (e) => {
+      if (viewerActive && transitionProgress >= TRANSITION_DURATION) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); buildingYaw = Math.max(-90, buildingYaw - 8); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); buildingYaw = Math.min(90, buildingYaw + 8); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); buildingPitch = Math.max(-30, buildingPitch - 6); }
+        else if (e.key === "ArrowDown") { e.preventDefault(); buildingPitch = Math.min(30, buildingPitch + 6); }
+        return;
+      }
       const k = { ArrowLeft: () => { yawOff += 0.12; }, ArrowRight: () => { yawOff -= 0.12; }, ArrowUp: () => { pitch = Math.min(1.35, pitch + 0.06); }, ArrowDown: () => { pitch = Math.max(0.25, pitch - 0.06); } }[e.key];
       if (k) { k(); e.preventDefault(); hideHint(); }
       if (e.key === " ") { e.preventDefault(); ui.play.click(); }
@@ -263,6 +300,109 @@
   }
   function hideHint() { clearTimeout(hintTimer); ui.hint.classList.add("is-hidden"); }
   function stop() { cancelAnimationFrame(raf); raf = 0; playing = false; clearTimeout(hintTimer); }
+
+  /* ---------- Building Viewer ---------- */
+  function initBuildingImg() {
+    if (buildingImg) return;
+    buildingImg = new Image();
+    buildingImg.onload = () => console.log("Building image loaded:", buildingImg.width, "x", buildingImg.height);
+    buildingImg.onerror = () => console.error("Failed to load building image");
+    buildingImg.src = "assets/images/madhuram%20building.jpg";
+    console.log("Initializing building image from:", buildingImg.src);
+  }
+
+  function startBuildingTransition() {
+    if (viewerActive) return;
+    viewerActive = true;
+    transitionProgress = 0;
+    buildingYaw = 0;
+    buildingPitch = 0;
+    initBuildingImg();
+    
+    // Hide the route info card and arrival card during building viewer
+    dialog.classList.add("is-building-viewer");
+    
+    const hint = el("p", { class: "rw-building-hint", "aria-live": "polite", text: "Use arrow keys or drag to look around the building" });
+    dialog.appendChild(hint);
+    setTimeout(() => hint.classList.add("is-visible"), 100);
+    setTimeout(() => hint.classList.add("is-hidden"), 5000);
+  }
+
+  function drawBuildingViewer() {
+    if (!buildingImg || !buildingImg.complete) return;
+    const t = Math.min(1, transitionProgress / TRANSITION_DURATION);
+    const easeOut = 1 - Math.pow(1 - t, 3);
+    ctx.save();
+    if (t < 1) ctx.globalAlpha = easeOut;
+    
+    // Calculate the viewing window based on yaw (horizontal) and pitch (vertical)
+    const imgW = buildingImg.width, imgH = buildingImg.height;
+    const imgAspect = imgW / imgH;
+    
+    // Show full building with subtle pan effect - use 100% of image with slight movement range
+    // This allows the user to explore different parts while keeping the full building visible
+    const viewportAspect = W / H;
+    
+    // Calculate how to fit the full image on screen
+    let baseScreenW, baseScreenH;
+    const labelSpace = 80; // space for labels at bottom
+    const availH = H - labelSpace;
+    
+    if (imgAspect > W / availH) {
+      // Image is wider - fit to width
+      baseScreenW = W;
+      baseScreenH = W / imgAspect;
+    } else {
+      // Image is taller - fit to height
+      baseScreenH = availH;
+      baseScreenW = availH * imgAspect;
+    }
+    
+    // Add slight zoom and pan effect for interactivity (10% extra on each side)
+    const zoomFactor = 1.2; // 20% bigger to allow panning
+    const screenW = baseScreenW * zoomFactor;
+    const screenH = baseScreenH * zoomFactor;
+    
+    // Map yaw and pitch to slight panning (inverted for realistic look-around)
+    const yawNorm = buildingYaw / 90; // -1 to +1
+    const pitchNorm = buildingPitch / 30; // -1 to +1
+    
+    // Calculate center position with pan offset
+    const panRangeX = (screenW - baseScreenW) / 2; // how much we can pan
+    const panRangeY = (screenH - baseScreenH) / 2;
+    
+    const centerX = W / 2 - yawNorm * panRangeX;
+    const centerY = (availH / 2) - pitchNorm * panRangeY;
+    
+    const screenX = centerX - screenW / 2;
+    const screenY = centerY - screenH / 2;
+    
+    // Vignette effect
+    if (t >= 0.5) {
+      const vignette = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.7);
+      vignette.addColorStop(0, "rgba(0,0,0,0)"); vignette.addColorStop(1, "rgba(0,0,0,0.3)");
+      ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H);
+    }
+    
+    try {
+      // Draw full image with pan offset
+      ctx.drawImage(buildingImg, 0, 0, imgW, imgH, screenX, screenY, screenW, screenH);
+    } catch (e) {}
+    
+    // Labels - positioned at bottom of screen
+    if (t > 0.6) {
+      const labelAlpha = (t - 0.6) / 0.4;
+      const labelY = H - 50;
+      ctx.globalAlpha = labelAlpha;
+      ctx.font = `600 ${Math.round(20 * uiScale())}px Poppins, Arial, sans-serif`;
+      ctx.textAlign = "center"; ctx.fillStyle = "#24543A";
+      ctx.fillText(brand, W / 2, labelY);
+      ctx.font = `400 ${Math.round(14 * uiScale())}px Poppins, Arial, sans-serif`;
+      ctx.fillStyle = "#6B7A70";
+      ctx.fillText("Dhungedhara, Kathmandu", W / 2, labelY + 26);
+    }
+    ctx.restore();
+  }
 
   /* ---------- Frame ---------- */
   function updateCamera(dt) {
@@ -334,14 +474,158 @@
       const camDist = Math.hypot(b.cx - cam.x, b.cy - cam.y);
       ctx.globalAlpha = !b.isStore && mode === "follow" && camDist < 26 ? 0.35 : 1;
       ctx.lineWidth = 0.6; ctx.strokeStyle = "rgb(60 40 20 / 0.14)";
+      
       for (const wl of vis) {
         ctx.beginPath();
         if (!addPoly(ctx, [[wl.a[0], wl.a[1], 0], [wl.c[0], wl.c[1], 0], [wl.c[0], wl.c[1], b.h], [wl.a[0], wl.a[1], b.h]])) continue;
-        ctx.fillStyle = mix(wl.rgb, FOG, fog); ctx.fill(); ctx.stroke();
+        
+        // For store building with photo available, draw realistic textured walls
+        if (b.isStore && buildingImg && buildingImg.complete) {
+          const bl = screenOf(wl.a[0], wl.a[1], 0);
+          const br = screenOf(wl.c[0], wl.c[1], 0);
+          const tl = screenOf(wl.a[0], wl.a[1], b.h);
+          const tr = screenOf(wl.c[0], wl.c[1], b.h);
+          
+          if (bl && br && tl && tr) {
+            ctx.save();
+            
+            // Create clipping region for the wall
+            ctx.beginPath();
+            ctx.moveTo(bl.s[0], bl.s[1]);
+            ctx.lineTo(br.s[0], br.s[1]);
+            ctx.lineTo(tr.s[0], tr.s[1]);
+            ctx.lineTo(tl.s[0], tl.s[1]);
+            ctx.closePath();
+            ctx.clip();
+            
+            // Calculate wall dimensions and angle
+            const wallWidth = Math.hypot(br.s[0] - bl.s[0], br.s[1] - bl.s[1]);
+            const wallHeight = Math.hypot(tl.s[0] - bl.s[0], tl.s[1] - bl.s[1]);
+            const angle = Math.atan2(br.s[1] - bl.s[1], br.s[0] - bl.s[0]);
+            
+            // Transform to wall coordinate system
+            ctx.translate(bl.s[0], bl.s[1]);
+            ctx.rotate(angle);
+            
+            // Calculate optimal image scaling to cover the wall naturally
+            const imgAspect = buildingImg.width / buildingImg.height;
+            const wallAspect = wallWidth / wallHeight;
+            
+            // Scale image to cover wall area completely
+            let drawW, drawH, offsetX, offsetY;
+            if (imgAspect > wallAspect) {
+              // Image is wider - fit to height, crop width
+              drawH = wallHeight * 1.05; // slight overflow for seamless appearance
+              drawW = drawH * imgAspect;
+              offsetX = -(drawW - wallWidth) / 2;
+              offsetY = -drawH * 0.025;
+            } else {
+              // Image is taller - fit to width, crop height  
+              drawW = wallWidth * 1.05;
+              drawH = drawW / imgAspect;
+              offsetX = -drawW * 0.025;
+              offsetY = -(drawH - wallHeight) / 2;
+            }
+            
+            try {
+              ctx.drawImage(buildingImg, offsetX, offsetY, drawW, drawH);
+            } catch (e) {}
+            
+            ctx.restore();
+            
+            // Add depth with subtle shadow overlay based on lighting
+            const shadowStrength = 0.08 + fog * 0.12;
+            ctx.globalAlpha = shadowStrength;
+            ctx.fillStyle = 'rgb(20 10 0)';
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            
+            // Draw wall outline for definition
+            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgb(60 40 20 / ${0.2 + fog * 0.1})`;
+            ctx.stroke();
+            continue;
+          }
+        }
+        
+        // Normal colored wall
+        ctx.fillStyle = mix(wl.rgb, FOG, fog); 
+        ctx.fill(); 
+        ctx.stroke();
       }
+      
+      // Draw roof with proper 3D structure appearance
       if (cam.z > b.h) {
+        // Camera is above the building - draw roof as a solid structure
         ctx.beginPath();
-        if (addPoly(ctx, b.ring.map((p) => [p[0], p[1], b.h]))) { ctx.fillStyle = mix(b.roof, FOG, fog); ctx.fill(); ctx.stroke(); }
+        if (addPoly(ctx, b.ring.map((p) => [p[0], p[1], b.h]))) {
+          if (b.isStore) {
+            // Store building gets special treatment - show it as a prominent landmark
+            // Draw the textured roof to maintain visual continuity
+            if (buildingImg && buildingImg.complete && mode === "overview") {
+              ctx.save();
+              ctx.clip();
+              
+              // Get roof bounds in screen space
+              const corners = b.ring.map(p => screenOf(p[0], p[1], b.h)).filter(c => c);
+              if (corners.length >= 3) {
+                let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                for (const c of corners) {
+                  minX = Math.min(minX, c.s[0]);
+                  minY = Math.min(minY, c.s[1]);
+                  maxX = Math.max(maxX, c.s[0]);
+                  maxY = Math.max(maxY, c.s[1]);
+                }
+                
+                const roofW = maxX - minX;
+                const roofH = maxY - minY;
+                const imgAspect = buildingImg.width / buildingImg.height;
+                const roofAspect = roofW / roofH;
+                
+                // Fill base with distinctive orange color first
+                ctx.fillStyle = mix(b.roof, FOG, fog);
+                ctx.fill();
+                
+                // Overlay building texture at reduced opacity for recognition
+                // while keeping the 3D structure clear
+                ctx.globalAlpha = 0.65;
+                
+                let drawW, drawH, offsetX, offsetY;
+                if (imgAspect > roofAspect) {
+                  drawH = roofH * 1.1;
+                  drawW = drawH * imgAspect;
+                  offsetX = minX - (drawW - roofW) / 2;
+                  offsetY = minY - roofH * 0.05;
+                } else {
+                  drawW = roofW * 1.1;
+                  drawH = drawW / imgAspect;
+                  offsetX = minX - roofW * 0.05;
+                  offsetY = minY - (drawH - roofH) / 2;
+                }
+                
+                try {
+                  ctx.drawImage(buildingImg, offsetX, offsetY, drawW, drawH);
+                } catch (e) {}
+                
+                ctx.globalAlpha = 1;
+              }
+              ctx.restore();
+            } else {
+              // No image or not in overview - use distinctive orange roof
+              ctx.fillStyle = mix(b.roof, FOG, fog);
+              ctx.fill();
+            }
+          } else {
+            // Normal building roof
+            ctx.fillStyle = mix(b.roof, FOG, fog);
+            ctx.fill();
+          }
+          
+          // Add roof edge definition
+          ctx.lineWidth = 0.6;
+          ctx.strokeStyle = `rgb(60 40 20 / ${0.14 + fog * 0.08})`;
+          ctx.stroke();
+        }
       }
     }
     ctx.globalAlpha = 1;
@@ -400,15 +684,7 @@
     ctx.fillText(text, x, y - h / 2);
   }
   function drawLabels() {
-    for (const l of labels) {
-      const p = screenOf(l.p[0], l.p[1], 4);
-      if (!p || p.d > 230) continue;
-      const size = Math.round(Math.max(11, Math.min(14, 900 / p.d)) * uiScale());
-      ctx.font = `500 ${size}px Poppins, Arial, sans-serif`;
-      ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-      ctx.lineWidth = 3; ctx.strokeStyle = "rgb(255 253 248 / 0.9)"; ctx.strokeText(l.t, p.s[0], p.s[1]);
-      ctx.fillStyle = "#3C4A40"; ctx.fillText(l.t, p.s[0], p.s[1]);
-    }
+    // Only draw the two custom pills — suppress all OSM place-name labels
     const st = screenOf(D.start[0], D.start[1], 5);
     if (st) pill("Start · Dhungedhara", st.s[0], st.s[1], "#24543A", "#FFF6EA", Math.round(13 * uiScale()));
     if (store) {
@@ -460,13 +736,39 @@
       F = H / 2 / Math.tan((50 * Math.PI) / 360);
       needResize = false;
     }
+    
+    // Check if route just ended and start building transition after 1s
+    if (s >= total && !viewerActive && !playing) {
+      if (!arrivalTime) arrivalTime = now;
+      else if (now - arrivalTime > 1000) startBuildingTransition();
+    }
+    
     if (playing) {
       s += speed * dt;
-      if (s >= total) { s = total; setPlaying(false); }
+      if (s >= total) { 
+        s = total; 
+        setPlaying(false); 
+        arrivalTime = now;
+      }
     }
+    
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    updateCamera(dt);
-    draw();
+    
+    if (viewerActive) {
+      transitionProgress += dt;
+      if (transitionProgress < TRANSITION_DURATION) {
+        updateCamera(dt);
+        draw();
+      } else {
+        ctx.fillStyle = "#1a2820";
+        ctx.fillRect(0, 0, W, H);
+      }
+      drawBuildingViewer();
+    } else {
+      updateCamera(dt);
+      draw();
+    }
+    
     updateHud();
     raf = requestAnimationFrame(frame);
   }
@@ -476,6 +778,8 @@
     s = reduceMotion ? total : 0;
     setMode(reduceMotion ? "overview" : "follow");
     radius = 175; camYaw = null; smooth.init = false; currentStep = -1; needResize = true;
+    viewerActive = false; transitionProgress = 0; buildingYaw = 0; buildingPitch = 0; arrivalTime = 0;
+    dialog.classList.remove("is-building-viewer");
     ui.hint.classList.remove("is-hidden");
     clearTimeout(hintTimer);
     hintTimer = setTimeout(hideHint, 4500);

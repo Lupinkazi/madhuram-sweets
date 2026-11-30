@@ -260,7 +260,7 @@
     state.sort = sortSelect.value;
 
     const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const basePrice = (p) => (Number.isFinite(p.price) && p.price > 0 ? p.price : (p.pricing ? (p.pricing.perPiece ?? p.pricing["200g"] ?? p.pricing.halfKg ?? p.pricing.kg ?? Infinity) : Infinity));
+    const basePrice = (p) => (Number.isFinite(p.price) && p.price > 0 ? p.price : (p.pricing ? (p.pricing["200g"] ?? p.pricing.halfKg ?? p.pricing.kg ?? Infinity) : Infinity));
     const sorters = {
       featured: (a, b) => (b.signature - a.signature) || (order.get(a.id) - order.get(b.id)),
       "name-asc": (a, b) => a.name.localeCompare(b.name),

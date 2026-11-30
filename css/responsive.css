@@ -11,12 +11,17 @@
   .gallery-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .trust-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+  .order-notices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .bento-categories > :nth-child(1) { grid-column: 1 / -1; grid-row: auto; min-block-size: 24rem; }
   .bento-categories > :nth-child(n + 2) { grid-column: span 3; }
 
   .value-grid > :nth-child(1) { grid-column: 1 / -1; grid-row: auto; }
   .value-grid > :nth-child(n + 2) { grid-column: span 3; }
   .value-grid > :nth-child(4) { grid-column: 1 / -1; }
+
+  /* Services grid: 2×2 on tablet (each card spans 3 of 6 cols) */
+  .services-grid > :nth-child(n) { grid-column: span 3; }
 
   .gallery-bento { grid-auto-rows: 11rem; }
   .gallery-bento > :nth-child(1) { grid-column: span 4; grid-row: span 2; }
@@ -31,7 +36,7 @@
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .order-layout { grid-template-columns: minmax(0, 1fr); }
-  .order-summary { position: static; }
+  .order-summary { position: static; max-block-size: none; }
 
   .contact-grid > :first-child,
   .contact-grid > :last-child { grid-column: 1 / -1; }
@@ -73,6 +78,9 @@
 
   .value-grid > * ,
   .value-grid > :nth-child(n) { grid-column: 1 / -1; }
+
+  /* Services grid: single column stacked on mobile */
+  .services-grid > :nth-child(n) { grid-column: 1 / -1; }
 
   .gallery-bento { grid-auto-rows: 9rem; }
   .gallery-bento > :nth-child(1) { grid-column: 1 / -1; grid-row: span 2; }
@@ -247,12 +255,112 @@
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
 
   .summary-table thead th:nth-child(3), .summary-table td:nth-child(3) { display: none; }
+
+  /* Notice board: tighter on mid-mobile */
+  .order-notices {
+    gap: var(--space-3);
+  }
+  .order-notice {
+    padding: var(--space-4) var(--space-4);
+    border-radius: 1rem;
+    gap: var(--space-3);
+  }
+  .order-notice__icon {
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+  }
+  .order-notice__title {
+    letter-spacing: 0.04em;
+    margin-block-end: var(--space-1);
+  }
+
+  /* Order summary: de-sticky on mobile, treat as inline section */
+  .order-summary {
+    position: static;
+    max-block-size: none;
+    border-radius: 1rem;
+    margin-block-start: var(--space-2);
+  }
+  .summary-scroll {
+    max-block-size: 60dvh;
+    overflow-y: auto;
+  }
+  /* Summary table: hide unit price column on mobile, it's too cramped */
+  .summary-table thead th:nth-child(3),
+  .summary-table tbody td:nth-child(3) {
+    display: none;
+  }
+
+  /* Contact/order form submit area */
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-actions .btn {
+    justify-content: center;
+  }
+  .form-hint {
+    text-align: center;
+  }
 }
 
 @media (max-width: 479px) {
   .trust-list { grid-template-columns: minmax(0, 1fr); gap: 0; padding: var(--space-3); }
   .trust-list li { padding-block: var(--space-1); }
   .trust-list .icon-badge { inline-size: 2.25rem; block-size: 2.25rem; }
+  .order-notices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .order-notice {
+    padding: var(--space-4) var(--space-5);
+    border-radius: 1rem;
+    gap: var(--space-3);
+  }
+  .order-notice--full {
+    padding: var(--space-5) var(--space-5);
+  }
+  .order-notice__icon {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+  /* Disable hover lift on touch-only devices */
+  .order-notice:hover {
+    transform: none;
+    box-shadow: 0 2px 10px -2px rgba(0,0,0,.06), 0 1px 3px -1px rgba(0,0,0,.04);
+  }
+
+  /* Services grid: smaller icon badge on narrow phones */
+  .services-grid .icon-badge {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+  /* Disable hover lift on service cards on touch screens */
+  .services-grid .value-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Product picker: stack the row fully on tiny screens */
+  .pick-row {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    row-gap: var(--space-2);
+  }
+  .pick-row label {
+    grid-column: 2;
+  }
+  .pick-row .qty {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .pick-row select {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    max-inline-size: 48%;
+  }
 }
 
 @media (max-width: 389px) {
@@ -266,8 +374,485 @@
   .header-actions .icon-btn { inline-size: 44px; block-size: 44px; }
   .menu-button { inline-size: 44px; min-block-size: 44px; }
   .story-media .story-badge { position: static; margin-block-start: var(--space-3); max-inline-size: none; }
+  /* Services grid: belt-and-braces full width + tighter card padding */
+  .services-grid > :nth-child(n) { grid-column: 1 / -1; }
+  .services-grid .value-card { padding: var(--space-5); }
 }
 
 @media (pointer: coarse) {
   .field input:not([type="checkbox"], [type="radio"]), .field select { min-block-size: 52px; }
+}
+
+/* =================================================================
+   Services section — mobile optimisation
+   ================================================================= */
+
+/* Tablet (2×2): slightly shorter image height */
+@media (max-width: 1199px) {
+  .services-grid .value-card__img--service {
+    block-size: clamp(13rem, 22vw, 18rem);
+  }
+}
+
+/* Mobile (single column): cap image height so card is not photo-heavy */
+@media (max-width: 767px) {
+  .services-grid .value-card__img--service {
+    block-size: 13rem;
+  }
+
+  .services-grid .value-card {
+    padding-block: var(--space-5);
+  }
+
+  .services-grid .value-card h3 {
+    font-size: 1.0625rem;
+  }
+
+  .services-grid .value-card p {
+    max-inline-size: none;
+  }
+
+  .services-cta {
+    margin-block-start: var(--space-5);
+  }
+
+  .services-cta .btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 479px) {
+  .services-grid .value-card__img--service {
+    block-size: 11rem;
+  }
+}
+
+/* =================================================================
+   Contact page — info + form + map + FAQ
+   ================================================================= */
+
+/* Map: taller on wide screens, shorter on mobile */
+.map-frame iframe {
+  aspect-ratio: 16 / 7;
+  min-block-size: 18rem;
+}
+
+@media (max-width: 1199px) {
+  .map-frame iframe {
+    aspect-ratio: 16 / 8;
+    min-block-size: 16rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Contact grid: single column, good spacing */
+  .contact-grid {
+    gap: var(--space-6);
+  }
+
+  .contact-grid > :first-child,
+  .contact-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Info items: smaller icon, tighter padding */
+  .info-item {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .info-item .icon-badge {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  /* Call button: full width on mobile */
+  .contact-grid .btn-row {
+    flex-direction: column;
+  }
+  .contact-grid .btn-row .btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  /* Contact form: single column already handled; tighten padding */
+  .contact-grid .form-card {
+    padding: var(--space-5);
+  }
+
+  /* Map: shorter on mobile, still useful */
+  .map-frame iframe {
+    aspect-ratio: 4 / 3;
+    min-block-size: 14rem;
+  }
+
+  /* FAQ: full width, slightly tighter */
+  .faq {
+    max-inline-size: none;
+    gap: var(--space-2);
+  }
+
+  .faq summary {
+    font-size: 0.9375rem;
+    padding: var(--space-3) var(--space-4);
+    min-block-size: 52px;
+  }
+
+  .faq details > div {
+    padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 1rem + var(--space-3));
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .info-item {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .info-item .icon-badge {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+
+  .info-item h3 {
+    font-size: 0.75rem;
+  }
+
+  .contact-grid .form-card {
+    padding: var(--space-4);
+  }
+
+  .map-frame iframe {
+    min-block-size: 12rem;
+  }
+
+  .faq summary {
+    font-size: 0.875rem;
+    padding: var(--space-3);
+  }
+
+  .faq details > div {
+    padding: 0 var(--space-3) var(--space-4) var(--space-3);
+  }
+}
+
+/* =================================================================
+   Order page — notices + form + summary
+   ================================================================= */
+
+@media (max-width: 767px) {
+  /* Order page hero: tighten vertical padding */
+  .page-hero.section--deep {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  /* Notices: single column, card-like appearance */
+  .order-notices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+  }
+
+  .order-notice--full {
+    grid-column: auto;
+  }
+
+  .order-notice {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  .order-notice__icon {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    flex-shrink: 0;
+  }
+
+  .order-notice__title {
+    font-size: 0.75rem;
+    margin-block-end: var(--space-1);
+  }
+
+  .order-notice__text {
+    font-size: 0.8125rem;
+  }
+
+  /* Order layout: form full width, summary below */
+  .order-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .order-summary {
+    position: static;
+    max-block-size: none;
+    border-radius: var(--radius-lg);
+    margin-block-start: 0;
+  }
+
+  /* Summary table: comfortable on mobile */
+  .summary-scroll {
+    max-block-size: 55dvh;
+    padding-inline: var(--space-4);
+  }
+
+  .summary-head {
+    padding: var(--space-5) var(--space-4) 0;
+  }
+
+  .summary-foot {
+    padding: var(--space-3) var(--space-4) var(--space-5);
+  }
+
+  .summary-table th,
+  .summary-table td {
+    padding: var(--space-2) var(--space-1);
+    font-size: 0.875rem;
+  }
+
+  /* Order form fieldset: tighter legend + padding */
+  .form-card fieldset + fieldset {
+    margin-block-start: var(--space-8);
+  }
+
+  legend {
+    font-size: 1.0625rem;
+    margin-block-end: var(--space-4);
+  }
+
+  /* Picker row: comfortable touch targets */
+  .pick-row {
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .pick-row label {
+    font-size: 0.9375rem;
+  }
+
+  /* Place order button: full width */
+  .form-actions .btn[type="submit"] {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .form-note {
+    text-align: center;
+    max-inline-size: none;
+  }
+}
+
+@media (max-width: 479px) {
+  /* Notices: even more compact */
+  .order-notice {
+    padding: var(--space-3) var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .order-notice__icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  .order-notice__icon svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .order-notice__title {
+    font-size: 0.6875rem;
+  }
+
+  .order-notice__text {
+    font-size: 0.8125rem;
+  }
+
+  /* Quantity stepper: bigger tap targets */
+  .qty button {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .qty input {
+    inline-size: 2.5rem;
+    block-size: 40px;
+    font-size: 1rem;
+  }
+
+  /* Order form card: minimal side padding */
+  .order-layout .form-card {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  /* Picker expand button: full width */
+  .picker-tools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .picker-tools .btn-ghost {
+    inline-size: 100%;
+    justify-content: center;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Picker group summary: comfortable height */
+  .picker-group > summary {
+    min-block-size: 52px;
+    padding-inline: var(--space-4);
+  }
+
+  /* Summary table font */
+  .summary-table th,
+  .summary-table td {
+    font-size: 0.8125rem;
+  }
+}
+
+/* =================================================================
+   Payment section — mobile & small-screen overrides
+   ================================================================= */
+
+/* ── 767 px and below: tighten the QR panels ── */
+@media (max-width: 767px) {
+  /* Ensure the QR panel padding collapses on mobile before the
+     container query fires (belt-and-braces for older engines) */
+  .qr-panel {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  /* UTR input: full 52 px coarse-pointer height */
+  .qr-utr-field input {
+    min-block-size: 52px;
+  }
+
+  /* CoD banner: a bit tighter */
+  .cod-advance-banner {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* ── 479 px and below: very narrow phones ── */
+@media (max-width: 479px) {
+  /* Single-column payment cards (belt-and-braces alongside CSS above) */
+  .payment-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  /* Tighter payment option card padding */
+  .payment-option {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-2);
+  }
+
+  /* Slightly smaller icon badge on tiny screens */
+  .payment-option__box {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  /* QR panel: minimal padding on very narrow screens */
+  .qr-panel {
+    padding: var(--space-4) var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  /* QR image: cap size on tiny screens */
+  .qr-panel__img {
+    inline-size: clamp(8rem, 55vw, 11rem);
+  }
+
+  /* CoD banner: stack vertically, remove side padding */
+  .cod-advance-banner {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .cod-advance-banner svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  /* Advance amount chip: full width */
+  .cod-advance-amount {
+    text-align: center;
+  }
+}
+
+/* =================================================================
+   Terms & Conditions page — responsive overrides
+   ================================================================= */
+
+/* ── 1199 px and below: tablet ── */
+@media (max-width: 1199px) {
+  /* Article cap scales down gracefully on tablet */
+  .tnc-article {
+    max-inline-size: none;
+  }
+}
+
+/* ── 767 px and below: mobile ── */
+@media (max-width: 767px) {
+  /* Accordion: full width, tighter gap */
+  .faq--full {
+    max-inline-size: none;
+    gap: var(--space-2);
+  }
+
+  /* Prose inside accordion: comfortable reading on mobile */
+  .faq .prose {
+    font-size: 0.9375rem;
+  }
+
+  /* List indent: tighter on mobile but still visible */
+  .faq .prose ul,
+  .faq .prose ol {
+    padding-inline-start: 1.1rem;
+  }
+
+  /* Acceptance notice: comfortable padding on mobile */
+  .tnc-acceptance {
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.875rem;
+  }
+
+  /* Last-updated note */
+  .tnc-updated {
+    margin-block-start: var(--space-6);
+  }
+
+  /* Footer-bottom: stack vertically on mobile so copyright and legal
+     nav are on separate lines and neither gets crowded */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
+
+/* ── 479 px and below: very narrow phones ── */
+@media (max-width: 479px) {
+  /* Prose list: no extra indent on tiny screens */
+  .faq .prose ul,
+  .faq .prose ol {
+    padding-inline-start: 1rem;
+  }
+
+  /* Nested lists: slightly tighter */
+  .faq .prose li ul {
+    padding-inline-start: 0.875rem;
+  }
+
+  /* Acceptance notice: minimal padding on tiny phones */
+  .tnc-acceptance {
+    padding: var(--space-3);
+  }
 }
