@@ -40,9 +40,9 @@ SweetShop.config = {
   },
 
   hours: [
-    { days: "Every day", time: "6:00 am – 10:00 pm" }
+    { days: "Every day", time: "7:30 am – 7:00 pm" }
   ],
-  hoursSummary: "Open daily · 6 am – 10 pm", // DEMO
+  hoursSummary: "Open daily · 7:30 am – 7 pm", // DEMO
 
   social: {                              // DEMO links; "" hides an icon
     tiktok: "https://www.tiktok.com/@madhuram.sweets.snacks?_r=1&_t=ZS-9Bh22UWzZyf",
