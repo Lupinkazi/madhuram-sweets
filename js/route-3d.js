@@ -176,17 +176,7 @@
   function build() {
     // Preload building image BEFORE building scene geometry
     // This ensures texture is ready when walls are first drawn
-    if (!buildingImg) {
-      buildingImg = new Image();
-      buildingImg.onload = () => {
-        console.log("Building image loaded:", buildingImg.width, "x", buildingImg.height);
-        // Force a redraw once image is loaded
-        if (raf) needResize = true;
-      };
-      buildingImg.onerror = () => console.error("Failed to load building image");
-      buildingImg.src = "assets/images/madhuram%20building.webp";
-      console.log("Initializing building image from:", buildingImg.src);
-    }
+    initBuildingImg();
     
     canvas = el("canvas", {
       class: "rw-canvas", tabindex: "0", role: "img",
@@ -304,7 +294,11 @@
   function initBuildingImg() {
     if (buildingImg) return;
     buildingImg = new Image();
-    buildingImg.onload = () => console.log("Building image loaded:", buildingImg.width, "x", buildingImg.height);
+    buildingImg.onload = () => {
+      console.log("Building image loaded:", buildingImg.width, "x", buildingImg.height);
+      // Force a redraw once image is loaded
+      if (raf) needResize = true;
+    };
     buildingImg.onerror = () => console.error("Failed to load building image");
     buildingImg.src = "assets/images/madhuram%20building.webp";
     console.log("Initializing building image from:", buildingImg.src);
