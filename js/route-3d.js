@@ -185,7 +185,7 @@
         if (raf) needResize = true;
       };
       buildingImg.onerror = () => console.error("Failed to load building image");
-      buildingImg.src = "assets/images/madhuram%20building.jpg";
+      buildingImg.src = "assets/images/madhuram%20building.webp";
       console.log("Initializing building image from:", buildingImg.src);
     }
     
@@ -307,7 +307,7 @@
     buildingImg = new Image();
     buildingImg.onload = () => console.log("Building image loaded:", buildingImg.width, "x", buildingImg.height);
     buildingImg.onerror = () => console.error("Failed to load building image");
-    buildingImg.src = "assets/images/madhuram%20building.jpg";
+    buildingImg.src = "assets/images/madhuram%20building.webp";
     console.log("Initializing building image from:", buildingImg.src);
   }
 

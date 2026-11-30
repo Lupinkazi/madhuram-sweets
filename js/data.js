@@ -63,8 +63,8 @@ window.SweetShop = window.SweetShop || {};
     return Object.assign({
       id, name, category, subcategory: "", alsoIn: [], description: "", note: "",
       price: null, pricing: null,
-      image: `assets/images/menu/${category}/${id}.jpg`,
-      imagePath: `assets/images/menu/${category}/${id}.jpg`,
+      image: `assets/images/menu/${category}/${id}.webp`,
+      imagePath: `assets/images/menu/${category}/${id}.webp`,
       altText: `${name}, ${categories.find((c) => c.id === category).name.toLowerCase()} from Madhuram Sweets & Snacks`,
       featured: false, available: true, displayOrder: ++order, tags: []
     }, extra || {});
@@ -75,26 +75,26 @@ window.SweetShop = window.SweetShop || {};
 
   const products = [
     /* A. Sweets */
-    sweet("Barfi", 260, 650, 1300, { featured: true, image: "assets/images/Sweets/Barfi.png" }),
+    sweet("Barfi", 260, 650, 1300, { featured: true, image: "assets/images/Sweets/Barfi.webp" }),
     sweet("Besan Laddu", 300, 750, 1500, { featured: true, image: "assets/images/Sweets/Besan Laddu.png" }),
     sweet("Brown Peda", 240, 600, 1200, { image: "assets/images/Sweets/Brown Peda.png" }),
-    sweet("Chamcham", 240, 600, 1200, { image: "assets/images/Sweets/Chamcham.png" }),
-    make("sweets", "Chandrakala / Balusai", { pricing: { "piece": 50 }, image: "assets/images/Sweets/Chandrakala_Balusai.png" }),
+    sweet("Chamcham", 240, 600, 1200, { image: "assets/images/Sweets/Chamcham.webp" }),
+    make("sweets", "Chandrakala / Balusai", { pricing: { "piece": 50 }, image: "assets/images/Sweets/Chandrakala_Balusai.webp" }),
     sweet("Dry Fruits Laddu", 440, 1100, 2200, { image: "assets/images/Sweets/Dry Fruits Laddu.png" }),
     make("sweets", "Dudh Malai", { pricing: { "piece": 90 }, image: "assets/images/Sweets/Dhudh Malai.png" }),
     sweet("Gud Laddu", 300, 750, 1500, { image: "assets/images/Sweets/Gud Laddu.png" }),
     sweet("Kaju Katli", 400, 1000, 2000, { featured: true, image: "assets/images/Sweets/Kaju Katli.png" }),
     sweet("Kala Jamun", 240, 600, 1200, { image: "assets/images/Sweets/Kala Jamun.png" }),
-    make("sweets", "Lalmohan", { pricing: { "piece": 40 }, image: "assets/images/Sweets/Lalmohan.png" }),
+    make("sweets", "Lalmohan", { pricing: { "piece": 40 }, image: "assets/images/Sweets/Lalmohan.webp" }),
     sweet("Milk Cake / Kalakand", 320, 800, 1600, { image: "assets/images/Sweets/Milk Cake_Kalakand.png" }),
     sweet("Motichur Laddu", 240, 600, 1200, { image: "assets/images/Sweets/Motichur Laddu.png" }),
-    make("sweets", "Rasbari", { pricing: { "piece": 40 }, image: "assets/images/Sweets/Rasbari.png" }),
+    make("sweets", "Rasbari", { pricing: { "piece": 40 }, image: "assets/images/Sweets/Rasbari.webp" }),
     sweet("Sada Peda", 240, 600, 1200, { image: "assets/images/Sweets/Sada Peda.png" }),
     /* One canonical Jalebi record: Sweets size pricing, also listed under Quick Bites. */
     make("sweets", "Jalebi", {
       pricing: { "200g": 220, halfKg: 550, kg: 1100 },
       alsoIn: ["quick-bites"],
-      image: "assets/images/Sweets/Jalebi.png",
+      image: "assets/images/Sweets/Jalebi.webp",
       altText: "A heaped brass tray of freshly fried jalebi spirals",
       featured: true
     }),
@@ -185,7 +185,7 @@ window.SweetShop = window.SweetShop || {};
 
     /* K. Lassi */
     dish("lassi", "Banana Lassi", 200, { image: "assets/images/Lassi/Banana Lassi.png" }),
-    dish("lassi", "Chhas", 120, { image: "assets/images/Lassi/Chhas.png" }),
+    dish("lassi", "Chhas", 120, { image: "assets/images/Lassi/Chhas.webp" }),
     dish("lassi", "Plain Lassi", 150, { image: "assets/images/Lassi/Plain Lassi.png" }),
     dish("lassi", "Kesar Lassi", 220, { image: "assets/images/Lassi/Kesar Lassi.png" }),
     dish("lassi", "Special Lassi", 250, { image: "assets/images/Lassi/Special Lassi.png" }),
@@ -199,7 +199,7 @@ window.SweetShop = window.SweetShop || {};
     dish("beverage", "Hot Chocolate", 180, { image: "assets/images/Beverage/Hot Chocolate.png" }),
     dish("beverage", "Lemon Tea", 35, { image: "assets/images/Beverage/Lemon Tea.png" }),
     dish("beverage", "Milk Coffee", 140, { image: "assets/images/Beverage/Milk Coffee.png" }),
-    dish("beverage", "Milk", 60, { image: "assets/images/Beverage/Milk.png" }),
+    dish("beverage", "Milk", 60, { image: "assets/images/Beverage/Milk.webp" }),
     dish("beverage", "Milk Tea", 45, { image: "assets/images/Beverage/Milk Tea.png" }),
     dish("beverage", "Mint (Mojito)", 120, { image: "assets/images/Beverage/Mint (Mojito).png" }),
     dish("beverage", "Milk Shake With Icecream", 200, { note: "Vanilla, Strawberry 21st Love.", image: "assets/images/Beverage/Milk Shake With Ice Cream.png" }),
@@ -245,7 +245,7 @@ window.SweetShop = window.SweetShop || {};
     { src: "assets/images/Friendly Service.png", w: 1448, h: 1086, category: "shop", caption: "Friendly service at the Madhuram counter" },
     { src: "assets/images/our story.png", w: 1122, h: 1402, category: "preparation", caption: "Shaping laddus by hand in our kitchen" },
     { src: "assets/images/Traditional Recipes.png", w: 2243, h: 701, category: "products", caption: "Traditional recipes and freshly made laddus" },
-    { src: "assets/images/careful-preparation.png", w: 1699, h: 926, category: "preparation", caption: "Slow cooking in small batches" },
+    { src: "assets/images/careful-preparation.webp", w: 1699, h: 926, category: "preparation", caption: "Slow cooking in small batches" },
     { src: "assets/images/Quality Ingredients.png", w: 1330, h: 1182, category: "ingredients", caption: "Ghee, gram flour, sugar, milk, cardamom and almonds" }
   ];
   const galleryCategories = [

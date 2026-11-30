@@ -250,6 +250,8 @@
       const menuWasOpen = menu.hasAttribute("popover") && isOpen(menu);
       wide = nextWide;
       header.classList.toggle("is-wide", wide);
+      // Remove the HTML `hidden` we set as a no-JS safety default
+      menu.removeAttribute("hidden");
       if (wide) menu.removeAttribute("popover");
       else menu.setAttribute("popover", "auto");
 
