@@ -1898,10 +1898,14 @@ noscript .noscript-note { display: block; padding: var(--space-4); border-radius
   position: absolute; inset-inline-start: 50%; inset-block-start: 50%;
   translate: -50% -100%;
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
-  z-index: 1;
+  z-index: 200;
 }
-/* Google map: positioned by the overlay at the shop's lat/lng. */
-.map-pin-wrap.is-overlay { inset: auto; inset-inline-start: 0; inset-block-start: 0; translate: none; }
+/* Google map: pin is in the DOM (not an OverlayView), positioned via JS-written custom props. */
+.map-pin-wrap.is-gm {
+  inset: auto;
+  inset-inline-start: var(--pin-x, 50%);
+  inset-block-start: var(--pin-y, 50%);
+}
 .map-pin {
   position: relative; display: grid; place-items: center;
   inline-size: 44px; block-size: 56px; padding: 0; margin: 0;

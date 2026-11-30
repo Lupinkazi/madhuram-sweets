@@ -172,24 +172,33 @@
       if (failed) return;
       const center = shopLatLng(c);
       const canvas = el("div", { class: "map-canvas", role: "region", "aria-label": `Map showing ${cfg.brand.name} in Dhungedhara, Kathmandu` });
-      stage.replaceChildren(canvas);
+      // Pin lives OUTSIDE the Maps canvas so it is never affected by Maps event handling.
+      const pinWrap = buildPin();
+      pinWrap.classList.add("is-gm");
+      stage.replaceChildren(canvas, el("div", { class: "map-pin-anchor" }, [pinWrap]));
       const map = new maps.Map(canvas, {
         center, zoom: 18, minZoom: 12,
         mapTypeControl: false, streetViewControl: false, fullscreenControl: true,
         clickableIcons: false, gestureHandling: "cooperative",
         styles: [{ featureType: "poi.business", elementType: "labels.icon", stylers: [{ saturation: -40 }] }]
       });
-      // HTML pin + tooltip anchored to the shop's coordinates; it moves with the map.
-      class PinOverlay extends maps.OverlayView {
-        constructor() { super(); this.node = buildPin(); this.node.classList.add("is-overlay"); maps.OverlayView.preventMapHitsAndGesturesFrom(this.node); }
-        onAdd() { this.getPanes().overlayMouseTarget.append(this.node); }
-        draw() {
-          const p = this.getProjection().fromLatLngToDivPixel(new maps.LatLng(center.lat, center.lng));
-          if (p) this.node.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
-        }
-        onRemove() { this.node.remove(); }
+      // Keep the pin centred on the shop as the map pans.
+      map.addListener("projection_changed", updatePinPos);
+      map.addListener("center_changed", updatePinPos);
+      map.addListener("zoom_changed", updatePinPos);
+      function updatePinPos() {
+        const proj = map.getProjection();
+        if (!proj) return;
+        const pt = proj.fromLatLngToPoint(new maps.LatLng(center.lat, center.lng));
+        const mapPt = proj.fromLatLngToPoint(map.getCenter());
+        const zoom = map.getZoom();
+        const scale = Math.pow(2, zoom);
+        const stageW = stage.clientWidth, stageH = stage.clientHeight;
+        const x = (pt.x - mapPt.x) * scale + stageW / 2;
+        const y = (pt.y - mapPt.y) * scale + stageH / 2;
+        pinWrap.style.setProperty("--pin-x", `${Math.round(x)}px`);
+        pinWrap.style.setProperty("--pin-y", `${Math.round(y)}px`);
       }
-      new PinOverlay().setMap(map);
     } catch {
       fallback();
     }
