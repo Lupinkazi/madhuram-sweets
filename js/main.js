@@ -114,8 +114,17 @@
     pin.innerHTML = '<svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path d="M20 1C9.5 1 1 9.3 1 19.6 1 33.4 20 51 20 51s19-17.6 19-31.4C39 9.3 30.5 1 20 1z" fill="#F28C28" stroke="#fff" stroke-width="2"/><circle cx="20" cy="19.5" r="7" fill="#fff"/></svg>';
     pin.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (S.openRouteDemo) S.openRouteDemo(pin);
-      else toast("The path demo is still loading. Please try again in a moment.");
+      if (S.openRouteDemo) {
+        S.openRouteDemo(pin);
+      } else {
+        // route-3d.js is deferred — wait up to 3 s then open, or silently ignore
+        let waited = 0;
+        const poll = setInterval(() => {
+          waited += 100;
+          if (S.openRouteDemo) { clearInterval(poll); S.openRouteDemo(pin); }
+          else if (waited >= 3000) clearInterval(poll);
+        }, 100);
+      }
     });
     return el("div", { class: "map-pin-wrap" }, [
       el("p", { class: "map-pin-tip", id: tipId, text: "Tap location icon to see path" }),
@@ -405,7 +414,7 @@
       document.body.append(toastNode);
     }
     clearTimeout(toastTimer);
-    toastNode.replaceChildren(el("span", { text: message }), link ? el("a", { href: link.href, text: link.text }) : null);
+    toastNode.replaceChildren(el("span", { text: message }), ...(link ? [el("a", { href: link.href, text: link.text })] : []));
     toastTimer = setTimeout(() => toastNode.replaceChildren(), 5000);
   }
 
