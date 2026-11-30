@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/madhuram-logo.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -45,7 +46,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240">
+        <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240" fetchpriority="high" decoding="async">
         <span class="brand-text"><span class="brand-name" data-config="brand.name">Madhuram Sweets &amp; Snacks</span><span class="brand-tag" data-config="brand.tagline">100% Veg</span></span>
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -115,7 +116,7 @@
           <li class="reveal" style="--i:0">
             <a class="cat-card cat-card--overlay" href="products.html?cat=sweets">
               <article>
-                <img src="assets/images/Sweets/Kaju Katli.png" alt="Traditional Indian sweets assortment" width="1200" height="900" loading="lazy">
+                <img src="assets/images/Sweets/Kaju Katli.webp" alt="Traditional Indian sweets assortment" width="1200" height="900" loading="lazy" decoding="async">
                 <div class="cat-card__text">
                   <p class="eyebrow">Handcrafted Sweets</p>
                   <h3>Traditional Sweets</h3>
@@ -128,7 +129,7 @@
           <li class="reveal" style="--i:1">
             <a class="cat-card cat-card--split cat-card--cream" href="products.html?cat=thali">
               <article>
-                <img src="assets/images/Thali/Indian Thali.png" alt="Authentic Indian Thali spread" width="1200" height="900" loading="lazy">
+                <img src="assets/images/Thali/Indian Thali.webp" alt="Authentic Indian Thali spread" width="1200" height="900" loading="lazy" decoding="async">
                 <div class="cat-card__text">
                   <h3>Thali &amp; Meals</h3>
                   <p>Hearty Indian Thali, Madhurum Special Thali, aromatic Biryanis, and rich curries.</p>
@@ -140,7 +141,7 @@
           <li class="reveal" style="--i:2">
             <a class="cat-card cat-card--split cat-card--sage" href="products.html?cat=quick-bites">
               <article>
-                <img src="assets/images/Quick Bites/samosa.png" alt="Crispy golden samosas and snacks" width="1200" height="900" loading="lazy">
+                <img src="assets/images/Quick Bites/samosa.webp" alt="Crispy golden samosas and snacks" width="1200" height="900" loading="lazy" decoding="async">
                 <div class="cat-card__text">
                   <h3>Snacks, Chaats &amp; South Indian</h3>
                   <p>Crispy samosas, kachori, pakodas, dahi puri chaats, and hot butter masala dosas.</p>
@@ -173,7 +174,7 @@
     <section class="section" aria-labelledby="story-title">
       <div class="container story-grid">
         <div class="story-media reveal">
-          <img src="assets/images/our story.png" alt="Hands shaping a motichoor laddu in the kitchen, with a plate of finished laddus beside a brass bowl of ghee" width="1122" height="1402" loading="lazy">
+          <img src="assets/images/our story.webp" alt="Hands shaping a motichoor laddu in the kitchen, with a plate of finished laddus beside a brass bowl of ghee" width="1122" height="1402" loading="lazy" decoding="async">
           <p class="story-badge" data-placeholder>Family recipes, made by hand</p>
         </div>
         <div class="story-copy reveal" style="--i:1">
@@ -200,7 +201,7 @@
         <ul class="bento value-grid" role="list">
           <li class="reveal" style="--i:0">
             <article class="value-card value-card--green value-card--photo surface-dark">
-              <img class="value-card__img" src="assets/images/Quality Ingredients.png" alt="Pure ingredients, fresh dairy and aromatic spices" width="1330" height="1182" loading="lazy">
+              <img class="value-card__img" src="assets/images/Quality Ingredients.webp" alt="Pure ingredients, fresh dairy and aromatic spices" width="1330" height="1182" loading="lazy" decoding="async">
               <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4h10l3 6-8 10L4 10z"/><path d="M4 10h16M12 20 9 10l3-6 3 6z"/></svg></span>
               <div>
                 <h3>Quality ingredients</h3>
@@ -211,7 +212,7 @@
           </li>
           <li class="reveal" style="--i:1">
             <article class="value-card value-card--sage value-card--photo">
-              <img class="value-card__img" src="assets/images/Traditional Recipes.png" alt="Traditional recipes and authentic culinary heritage" width="2243" height="701" loading="lazy">
+              <img class="value-card__img" src="assets/images/Traditional Recipes.webp" alt="Traditional recipes and authentic culinary heritage" width="2243" height="701" loading="lazy" decoding="async">
               <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span>
               <h3>Traditional recipes</h3>
               <p>Authentic recipes for sweets, rich thalis, biryanis, and South Indian dishes made the traditional way.</p>
@@ -227,7 +228,7 @@
           </li>
           <li class="reveal" style="--i:3">
             <article class="value-card value-card--cream value-card--photo">
-              <img class="value-card__img" src="assets/images/Friendly Service.png" alt="Shop assistant smiling as she hands a fresh order to a customer" width="1448" height="1086" loading="lazy">
+              <img class="value-card__img" src="assets/images/Friendly Service.webp" alt="Shop assistant smiling as she hands a fresh order to a customer" width="1448" height="1086" loading="lazy" decoding="async">
               <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M8 13a4 4 0 0 0 8 0"/><path d="M9 9h.01M15 9h.01"/></svg></span>
               <h3>Friendly service</h3>
               <p>Warm hospitality and assistance choosing sweets boxes, lunch thalis, and celebration meals.</p>
@@ -250,7 +251,7 @@
 
           <li class="reveal" style="--i:0">
             <article class="value-card value-card--green value-card--photo">
-              <img src="assets/images/Birthday Celebrations.jpg" alt="Birthday celebration sweets and decorated boxes" class="value-card__img value-card__img--service value-card__img--birthday" width="800" height="534" loading="lazy">
+              <img src="assets/images/Birthday Celebrations.webp" alt="Birthday celebration sweets and decorated boxes" class="value-card__img value-card__img--service value-card__img--birthday" width="800" height="534" loading="lazy" decoding="async">
               <span class="icon-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path d="M3 11h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9z"/>
@@ -285,7 +286,7 @@
 
           <li class="reveal" style="--i:2">
             <article class="value-card value-card--photo">
-              <img src="assets/images/Seminar & Meeting Catering.jpg" alt="Neatly arranged packed meals and refreshments for a seminar" class="value-card__img value-card__img--service value-card__img--seminar" width="800" height="534" loading="lazy">
+              <img src="assets/images/Seminar & Meeting Catering.webp" alt="Neatly arranged packed meals and refreshments for a seminar" class="value-card__img value-card__img--service value-card__img--seminar" width="800" height="534" loading="lazy" decoding="async">
               <span class="icon-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <rect x="2" y="3" width="20" height="14" rx="2"/>
@@ -300,7 +301,7 @@
 
           <li class="reveal" style="--i:3">
             <article class="value-card value-card--cream value-card--photo">
-              <img src="assets/images/Gift Boxes & Festival Orders.jpg" alt="Beautifully packed sweet gift boxes for Dashain, Tihar and festivals" class="value-card__img value-card__img--service value-card__img--gift" width="800" height="534" loading="lazy">
+              <img src="assets/images/Gift Boxes & Festival Orders.webp" alt="Beautifully packed sweet gift boxes for Dashain, Tihar and festivals" class="value-card__img value-card__img--service value-card__img--gift" width="800" height="534" loading="lazy" decoding="async">
               <span class="icon-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <rect x="3" y="10" width="18" height="11" rx="1"/>
@@ -362,7 +363,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240">
+            <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240" fetchpriority="high" decoding="async">
             <span class="brand-text"><span class="brand-name" data-config="brand.name">Madhuram Sweets &amp; Snacks</span><span class="brand-tag" data-config="brand.tagline">100% Veg</span></span>
           </a>
           <p>100% pure veg sweets, snacks, and restaurant delicacies for the Kathmandu Valley, made with care for everyday dining and celebrations.</p>

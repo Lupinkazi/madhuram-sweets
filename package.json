@@ -6,5 +6,8 @@
   "scripts": {
     "test": "node --test tests/menu-redesign.test.js",
     "start": "node local-server.cjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

@@ -68,7 +68,6 @@
       return { ring: b.r, h: b.h, cx, cy, isStore, walls, roof: scale(base, isStore ? 1.12 : 1.04) };
     });
   const store = buildings.find((b) => b.isStore);
-  console.log("Store building found:", !!store, "Building image ready:", buildingImg && buildingImg.complete);
   const roads = D.roads.filter((r) => r.line.some((p) => near(p, 140)));
   const labels = D.labels.filter((l) => near(l.p, 70) && !/^Dhungedhara$/.test(l.t));
 

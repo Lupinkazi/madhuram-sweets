@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/madhuram-logo.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -22,7 +23,8 @@
   <script defer src="js/config.js"></script>
   <script defer src="js/data.js"></script>
   <script defer src="js/main.js"></script>
-  <script defer src="js/cart.js"></script>`n  <script defer src="js/utility-carousel.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/utility-carousel.js"></script>
   <script defer src="js/gallery.js"></script>
 </head>
 <body>
@@ -42,7 +44,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240">
+        <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240" fetchpriority="high" decoding="async">
         <span class="brand-text"><span class="brand-name" data-config="brand.name">Madhuram Sweets &amp; Snacks</span><span class="brand-tag" data-config="brand.tagline">100% Veg</span></span>
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -80,7 +82,7 @@
 
     <section class="section" aria-labelledby="philosophy-heading">
       <div class="container split">
-        <div class="split-media reveal"><img src="assets/images/Quality Philosophy.png" alt="A Newar woman shaping yamari dough at the Hadigaun Food Festival, Kathmandu" width="900" height="1200" loading="lazy" style="aspect-ratio:4/5"></div>
+        <div class="split-media reveal"><img src="assets/images/Quality Philosophy.webp" alt="A Newar woman shaping yamari dough at the Hadigaun Food Festival, Kathmandu" width="900" height="1200" loading="lazy" decoding="async" style="aspect-ratio:4/5"></div>
         <div class="split-copy reveal" style="--i:1">
           <p class="eyebrow">Quality philosophy</p>
           <h2 id="philosophy-heading">Simple ingredients, prepared with care</h2>
@@ -100,10 +102,10 @@
       <div class="container">
         <div class="section-head"><div><p class="eyebrow">Ingredient standards</p><h2 id="ingredients-heading">What goes into our sweets</h2><p>Every ingredient is chosen to meet the standard our recipes demand — no shortcuts, no substitutes.</p></div></div>
         <ul class="bento value-grid" role="list">
-          <li class="reveal"><article class="value-card value-card--photo value-card--green surface-dark"><img class="value-card__img" src="assets/images/Quality Ingredients.png" alt="Fresh dairy ingredients — ghee, milk and paneer — laid out for sweet-making" width="900" height="600" loading="lazy"><h3>Ghee, milk &amp; paneer</h3><p>Pure cow and buffalo dairy, fresh cottage cheese and rich cream delivered fresh.</p></article></li>
-          <li class="reveal" style="--i:1"><article class="value-card value-card--photo value-card--sage"><img class="value-card__img" src="assets/images/Flour, Sugar & Grain.png" alt="A tray of freshly made laddus — made with sifted gram flour and quality sweeteners" width="900" height="600" loading="lazy"><h3>Flour, sugar &amp; grains</h3><p>Carefully sifted gram flour, whole wheat flour, premium basmati rice, and quality sweeteners.</p></article></li>
-          <li class="reveal" style="--i:2"><article class="value-card value-card--photo"><img class="value-card__img" src="assets/images/Spices & nuts.png" alt="Jalebi frying in oil — the aroma of cardamom and saffron fills the kitchen" width="900" height="600" loading="lazy"><h3>Spices &amp; nuts</h3><p>Green cardamom, saffron, cashews, pistachios, and fresh whole spices ground in-house.</p></article></li>
-          <li class="reveal" style="--i:3"><article class="value-card value-card--photo value-card--cream"><img class="value-card__img" src="assets/images/Allergen information.png" alt="Bowls of dry fruit and nut garnishes ready for the kitchen" width="900" height="600" loading="lazy"><h3>Allergen information</h3><p>Our kitchen prepares dishes containing dairy, nuts, and gluten. Please ask our team about specific allergens.</p></article></li>
+          <li class="reveal"><article class="value-card value-card--photo value-card--green surface-dark"><img class="value-card__img" src="assets/images/Quality Ingredients.webp" alt="Fresh dairy ingredients — ghee, milk and paneer — laid out for sweet-making" width="900" height="600" loading="lazy" decoding="async"><h3>Ghee, milk &amp; paneer</h3><p>Pure cow and buffalo dairy, fresh cottage cheese and rich cream delivered fresh.</p></article></li>
+          <li class="reveal" style="--i:1"><article class="value-card value-card--photo value-card--sage"><img class="value-card__img" src="assets/images/Flour, Sugar & Grain.webp" alt="A tray of freshly made laddus — made with sifted gram flour and quality sweeteners" width="900" height="600" loading="lazy" decoding="async"><h3>Flour, sugar &amp; grains</h3><p>Carefully sifted gram flour, whole wheat flour, premium basmati rice, and quality sweeteners.</p></article></li>
+          <li class="reveal" style="--i:2"><article class="value-card value-card--photo"><img class="value-card__img" src="assets/images/Spices & nuts.webp" alt="Jalebi frying in oil — the aroma of cardamom and saffron fills the kitchen" width="900" height="600" loading="lazy" decoding="async"><h3>Spices &amp; nuts</h3><p>Green cardamom, saffron, cashews, pistachios, and fresh whole spices ground in-house.</p></article></li>
+          <li class="reveal" style="--i:3"><article class="value-card value-card--photo value-card--cream"><img class="value-card__img" src="assets/images/Allergen information.webp" alt="Bowls of dry fruit and nut garnishes ready for the kitchen" width="900" height="600" loading="lazy" decoding="async"><h3>Allergen information</h3><p>Our kitchen prepares dishes containing dairy, nuts, and gluten. Please ask our team about specific allergens.</p></article></li>
         </ul>
       </div>
     </section>
@@ -122,7 +124,7 @@
 
     <section class="section section--deep" aria-labelledby="hygiene-heading">
       <div class="container split split--reverse">
-        <div class="split-media reveal"><img src="assets/images/Hygienic Kitchen Quality Inspection.png" alt="Fresh batter being cooked on a hot griddle" width="1200" height="900" loading="lazy"></div>
+        <div class="split-media reveal"><img src="assets/images/Hygienic Kitchen Quality Inspection.webp" alt="Fresh batter being cooked on a hot griddle" width="1200" height="900" loading="lazy" decoding="async"></div>
         <div class="split-copy reveal" style="--i:1">
           <p class="eyebrow">Hygiene &amp; quality control</p>
           <h2 id="hygiene-heading">Clean routines, checked daily</h2>
@@ -142,7 +144,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240">
+            <img class="brand-logo" src="assets/images/madhuram-logo.webp" alt="" width="480" height="240" fetchpriority="high" decoding="async">
             <span class="brand-text"><span class="brand-name" data-config="brand.name">Madhuram Sweets &amp; Snacks</span><span class="brand-tag" data-config="brand.tagline">100% Veg</span></span>
           </a>
           <p>100% pure veg sweets, snacks, and restaurant delicacies for the Kathmandu Valley, made with care for everyday dining and celebrations.</p>
