@@ -379,6 +379,7 @@ em { font-style: italic; }
 
 /* Collapsed (default) layout: navigation list is a popover panel */
 .site-menu {
+  display: none; /* hidden by default; shown only when open or in wide layout */
   position: fixed;
   inset: auto;
   inset-block-start: var(--menu-top, 7rem);
