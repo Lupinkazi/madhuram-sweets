@@ -36,7 +36,7 @@
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .order-layout { grid-template-columns: minmax(0, 1fr); }
-  .order-summary { position: static; max-block-size: none; }
+  .order-summary { position: static; max-block-size: none; border-radius: 0; border: none; background: transparent; }
 
   .contact-grid > :first-child,
   .contact-grid > :last-child { grid-column: 1 / -1; }
@@ -274,12 +274,14 @@
     margin-block-end: var(--space-1);
   }
 
-  /* Order summary: de-sticky on mobile, treat as inline section */
+  /* Order summary: de-sticky on mobile, treat as inline section inside form */
   .order-summary {
     position: static;
     max-block-size: none;
-    border-radius: 1rem;
-    margin-block-start: var(--space-2);
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    margin-block-start: 0;
   }
   .summary-scroll {
     max-block-size: 60dvh;
@@ -582,31 +584,40 @@
     font-size: 0.8125rem;
   }
 
-  /* Order layout: form full width, summary below */
+  /* Order layout: form full width, summary moves inside the form */
   .order-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
   }
 
+  /* Summary is relocated inside the form card via JS (after the first
+     fieldset).  Remove the card styling — the form card wraps it now. */
   .order-summary {
     position: static;
     max-block-size: none;
-    border-radius: var(--radius-lg);
+    border-radius: 0;
+    border: none;
+    background: transparent;
     margin-block-start: 0;
+    /* Visually separate from the fieldset above and below */
+    border-block-start: var(--border-subtle);
+    border-block-end: var(--border-subtle);
+    padding-block: var(--space-6);
+    margin-block: var(--space-6);
   }
 
   /* Summary table: comfortable on mobile */
   .summary-scroll {
     max-block-size: 55dvh;
-    padding-inline: var(--space-4);
+    padding-inline: 0;
   }
 
   .summary-head {
-    padding: var(--space-5) var(--space-4) 0;
+    padding: 0 0 var(--space-3);
   }
 
   .summary-foot {
-    padding: var(--space-3) var(--space-4) var(--space-5);
+    padding: var(--space-3) 0 0;
   }
 
   .summary-table th,

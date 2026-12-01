@@ -402,6 +402,47 @@
     });
   }
 
+  /* ---------- Order page: mobile summary placement ----------
+   * On viewports ≤ 1199 px the layout becomes single-column, so the
+   * order summary would appear only after the whole form.  For a better
+   * UX we move it to sit between "1. Choose products" and "2. Your
+   * details" so customers can see what they've selected before they fill
+   * in their details.  On wide viewports it lives in its original place
+   * (a grid sibling of the form card).
+   * ------------------------------------------------------------------ */
+  function initMobileSummaryPlacement() {
+    const summary  = document.querySelector(".order-summary");
+    const layout   = document.querySelector(".order-layout");
+    const form     = layout && layout.querySelector(".form-card");
+    const firstFS  = form && form.querySelector("fieldset");   // "1. Choose products"
+    if (!summary || !form || !firstFS) return;
+
+    // Sentinel comment node so we can restore the summary to its
+    // original DOM position when switching back to desktop.
+    const placeholder = document.createComment("order-summary-placeholder");
+    summary.insertAdjacentElement("beforebegin", placeholder);   // next sibling of form in layout
+
+    let isMobile = false;
+
+    function place(mobile) {
+      if (mobile === isMobile) return;
+      isMobile = mobile;
+      if (mobile) {
+        // Insert summary directly after the first fieldset, inside the form
+        firstFS.insertAdjacentElement("afterend", summary);
+      } else {
+        // Restore to original position in .order-layout (after the form)
+        placeholder.parentNode.insertBefore(summary, placeholder.nextSibling);
+      }
+    }
+
+    // 1199 px matches the CSS breakpoint that collapses .order-layout
+    const mq = window.matchMedia("(max-width: 1199px)");
+    place(mq.matches);
+    mq.addEventListener("change", (e) => place(e.matches));
+  }
+
   initPicker();
   initSummary();
+  initMobileSummaryPlacement();
 })();
