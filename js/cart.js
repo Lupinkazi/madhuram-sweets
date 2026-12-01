@@ -416,15 +416,7 @@
     const form     = layout && layout.querySelector(".form-card");
     const firstFS  = form && form.querySelector("fieldset");   // "1. Choose products"
     
-    console.log("initMobileSummaryPlacement called", { 
-      summary: !!summary, 
-      layout: !!layout, 
-      form: !!form, 
-      firstFS: !!firstFS 
-    });
-    
     if (!summary || !form || !firstFS) {
-      console.error("Missing required elements for mobile summary placement");
       return;
     }
 
@@ -432,25 +424,20 @@
 
     function moveToMobile() {
       if (currentPosition === "mobile") return;
-      console.log("Moving summary to mobile position (after first fieldset)");
       // Insert summary after the first fieldset, inside the form
       firstFS.insertAdjacentElement("afterend", summary);
       currentPosition = "mobile";
-      console.log("Summary moved to mobile. Parent:", summary.parentElement.tagName);
     }
 
     function moveToDesktop() {
       if (currentPosition === "desktop") return;
-      console.log("Moving summary to desktop position (after form)");
       // Move summary back to its original position (after the form in .order-layout)
       layout.appendChild(summary);
       currentPosition = "desktop";
-      console.log("Summary moved to desktop. Parent:", summary.parentElement.className);
     }
 
     function updatePosition() {
       const isMobile = window.matchMedia("(max-width: 1199px)").matches;
-      console.log("updatePosition: isMobile =", isMobile, "currentPosition =", currentPosition);
       if (isMobile) {
         moveToMobile();
       } else {
