@@ -415,31 +415,42 @@
     const layout   = document.querySelector(".order-layout");
     const form     = layout && layout.querySelector(".form-card");
     const firstFS  = form && form.querySelector("fieldset");   // "1. Choose products"
-    if (!summary || !form || !firstFS) return;
+    
+    if (!summary || !form || !firstFS) {
+      return;
+    }
 
-    // Sentinel comment node so we can restore the summary to its
-    // original DOM position when switching back to desktop.
-    const placeholder = document.createComment("order-summary-placeholder");
-    summary.insertAdjacentElement("beforebegin", placeholder);   // next sibling of form in layout
+    let currentPosition = "desktop"; // Track where the summary currently is
 
-    let isMobile = false;
+    function moveToMobile() {
+      if (currentPosition === "mobile") return;
+      // Insert summary after the first fieldset, inside the form
+      firstFS.insertAdjacentElement("afterend", summary);
+      currentPosition = "mobile";
+    }
 
-    function place(mobile) {
-      if (mobile === isMobile) return;
-      isMobile = mobile;
-      if (mobile) {
-        // Insert summary directly after the first fieldset, inside the form
-        firstFS.insertAdjacentElement("afterend", summary);
+    function moveToDesktop() {
+      if (currentPosition === "desktop") return;
+      // Move summary back to its original position (after the form in .order-layout)
+      layout.appendChild(summary);
+      currentPosition = "desktop";
+    }
+
+    function updatePosition() {
+      const isMobile = window.matchMedia("(max-width: 1199px)").matches;
+      if (isMobile) {
+        moveToMobile();
       } else {
-        // Restore to original position in .order-layout (after the form)
-        placeholder.parentNode.insertBefore(summary, placeholder.nextSibling);
+        moveToDesktop();
       }
     }
 
-    // 1199 px matches the CSS breakpoint that collapses .order-layout
+    // Initial placement
+    updatePosition();
+
+    // Listen for viewport changes
     const mq = window.matchMedia("(max-width: 1199px)");
-    place(mq.matches);
-    mq.addEventListener("change", (e) => place(e.matches));
+    mq.addEventListener("change", updatePosition);
   }
 
   initPicker();
